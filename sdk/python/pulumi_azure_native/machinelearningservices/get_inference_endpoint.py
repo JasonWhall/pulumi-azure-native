@@ -24,7 +24,10 @@ __all__ = [
 
 @pulumi.output_type
 class GetInferenceEndpointResult:
-    def __init__(__self__, azure_api_version=None, id=None, identity=None, inference_endpoint_properties=None, kind=None, location=None, name=None, sku=None, system_data=None, tags=None, type=None):
+    """
+    InferenceEndpoint is a preview-only resource.
+    """
+    def __init__(__self__, azure_api_version=None, id=None, identity=None, kind=None, location=None, name=None, properties=None, sku=None, system_data=None, tags=None, type=None):
         if azure_api_version and not isinstance(azure_api_version, str):
             raise TypeError("Expected argument 'azure_api_version' to be a str")
         pulumi.set(__self__, "azure_api_version", azure_api_version)
@@ -34,9 +37,6 @@ class GetInferenceEndpointResult:
         if identity and not isinstance(identity, dict):
             raise TypeError("Expected argument 'identity' to be a dict")
         pulumi.set(__self__, "identity", identity)
-        if inference_endpoint_properties and not isinstance(inference_endpoint_properties, dict):
-            raise TypeError("Expected argument 'inference_endpoint_properties' to be a dict")
-        pulumi.set(__self__, "inference_endpoint_properties", inference_endpoint_properties)
         if kind and not isinstance(kind, str):
             raise TypeError("Expected argument 'kind' to be a str")
         pulumi.set(__self__, "kind", kind)
@@ -46,6 +46,9 @@ class GetInferenceEndpointResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if properties and not isinstance(properties, dict):
+            raise TypeError("Expected argument 'properties' to be a dict")
+        pulumi.set(__self__, "properties", properties)
         if sku and not isinstance(sku, dict):
             raise TypeError("Expected argument 'sku' to be a dict")
         pulumi.set(__self__, "sku", sku)
@@ -84,14 +87,6 @@ class GetInferenceEndpointResult:
         return pulumi.get(self, "identity")
 
     @_builtins.property
-    @pulumi.getter(name="inferenceEndpointProperties")
-    def inference_endpoint_properties(self) -> 'outputs.InferenceEndpointResponse':
-        """
-        [Required] Additional attributes of the entity.
-        """
-        return pulumi.get(self, "inference_endpoint_properties")
-
-    @_builtins.property
     @pulumi.getter
     def kind(self) -> Optional[_builtins.str]:
         """
@@ -114,6 +109,14 @@ class GetInferenceEndpointResult:
         The name of the resource
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> 'outputs.InferenceEndpointPropertiesResponse':
+        """
+        [Required] Additional attributes of the entity.
+        """
+        return pulumi.get(self, "properties")
 
     @_builtins.property
     @pulumi.getter
@@ -157,10 +160,10 @@ class AwaitableGetInferenceEndpointResult(GetInferenceEndpointResult):
             azure_api_version=self.azure_api_version,
             id=self.id,
             identity=self.identity,
-            inference_endpoint_properties=self.inference_endpoint_properties,
             kind=self.kind,
             location=self.location,
             name=self.name,
+            properties=self.properties,
             sku=self.sku,
             system_data=self.system_data,
             tags=self.tags,
@@ -173,13 +176,15 @@ def get_inference_endpoint(endpoint_name: Optional[_builtins.str] = None,
                            workspace_name: Optional[_builtins.str] = None,
                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetInferenceEndpointResult:
     """
-    Uses Azure REST API version 2025-01-01-preview.
+    Get InferenceEndpoint.
 
-    Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
-    :param _builtins.str endpoint_name: InferenceEndpoint name.
-    :param _builtins.str pool_name: InferencePool name.
+    :param _builtins.str endpoint_name: Inference Endpoint name.
+    :param _builtins.str pool_name: Pool name.
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str workspace_name: Name of Azure Machine Learning workspace.
     """
@@ -195,10 +200,10 @@ def get_inference_endpoint(endpoint_name: Optional[_builtins.str] = None,
         azure_api_version=pulumi.get(__ret__, 'azure_api_version'),
         id=pulumi.get(__ret__, 'id'),
         identity=pulumi.get(__ret__, 'identity'),
-        inference_endpoint_properties=pulumi.get(__ret__, 'inference_endpoint_properties'),
         kind=pulumi.get(__ret__, 'kind'),
         location=pulumi.get(__ret__, 'location'),
         name=pulumi.get(__ret__, 'name'),
+        properties=pulumi.get(__ret__, 'properties'),
         sku=pulumi.get(__ret__, 'sku'),
         system_data=pulumi.get(__ret__, 'system_data'),
         tags=pulumi.get(__ret__, 'tags'),
@@ -209,13 +214,15 @@ def get_inference_endpoint_output(endpoint_name: Optional[pulumi.Input[_builtins
                                   workspace_name: Optional[pulumi.Input[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceEndpointResult]:
     """
-    Uses Azure REST API version 2025-01-01-preview.
+    Get InferenceEndpoint.
 
-    Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
-    :param _builtins.str endpoint_name: InferenceEndpoint name.
-    :param _builtins.str pool_name: InferencePool name.
+    :param _builtins.str endpoint_name: Inference Endpoint name.
+    :param _builtins.str pool_name: Pool name.
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str workspace_name: Name of Azure Machine Learning workspace.
     """
@@ -230,10 +237,10 @@ def get_inference_endpoint_output(endpoint_name: Optional[pulumi.Input[_builtins
         azure_api_version=pulumi.get(__response__, 'azure_api_version'),
         id=pulumi.get(__response__, 'id'),
         identity=pulumi.get(__response__, 'identity'),
-        inference_endpoint_properties=pulumi.get(__response__, 'inference_endpoint_properties'),
         kind=pulumi.get(__response__, 'kind'),
         location=pulumi.get(__response__, 'location'),
         name=pulumi.get(__response__, 'name'),
+        properties=pulumi.get(__response__, 'properties'),
         sku=pulumi.get(__response__, 'sku'),
         system_data=pulumi.get(__response__, 'system_data'),
         tags=pulumi.get(__response__, 'tags'),

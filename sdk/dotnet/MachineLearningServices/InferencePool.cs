@@ -10,9 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.AzureNative.MachineLearningServices
 {
     /// <summary>
-    /// Uses Azure REST API version 2025-01-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+    /// InferencePool is a preview-only resource.
     /// 
-    /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    /// Uses Azure REST API version 2025-10-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+    /// 
+    /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
     /// </summary>
     [AzureNativeResourceType("azure-native:machinelearningservices:InferencePool")]
     public partial class InferencePool : global::Pulumi.CustomResource
@@ -28,12 +30,6 @@ namespace Pulumi.AzureNative.MachineLearningServices
         /// </summary>
         [Output("identity")]
         public Output<Outputs.ManagedServiceIdentityResponse?> Identity { get; private set; } = null!;
-
-        /// <summary>
-        /// [Required] Additional attributes of the entity.
-        /// </summary>
-        [Output("inferencePoolProperties")]
-        public Output<Outputs.InferencePoolResponse> InferencePoolProperties { get; private set; } = null!;
 
         /// <summary>
         /// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
@@ -52,6 +48,12 @@ namespace Pulumi.AzureNative.MachineLearningServices
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// [Required] Additional attributes of the entity.
+        /// </summary>
+        [Output("properties")]
+        public Output<Outputs.InferencePoolPropertiesResponse> Properties { get; private set; } = null!;
 
         /// <summary>
         /// Sku details required for ARM contract for Autoscaling.
@@ -146,12 +148,6 @@ namespace Pulumi.AzureNative.MachineLearningServices
         public Input<string>? InferencePoolName { get; set; }
 
         /// <summary>
-        /// [Required] Additional attributes of the entity.
-        /// </summary>
-        [Input("inferencePoolProperties", required: true)]
-        public Input<Inputs.InferencePoolArgs> InferencePoolProperties { get; set; } = null!;
-
-        /// <summary>
         /// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
         /// </summary>
         [Input("kind")]
@@ -162,6 +158,12 @@ namespace Pulumi.AzureNative.MachineLearningServices
         /// </summary>
         [Input("location")]
         public Input<string>? Location { get; set; }
+
+        /// <summary>
+        /// [Required] Additional attributes of the entity.
+        /// </summary>
+        [Input("properties", required: true)]
+        public Input<Inputs.InferencePoolPropertiesArgs> Properties { get; set; } = null!;
 
         /// <summary>
         /// The name of the resource group. The name is case insensitive.
@@ -188,7 +190,7 @@ namespace Pulumi.AzureNative.MachineLearningServices
         }
 
         /// <summary>
-        /// Name of Azure Machine Learning workspace.
+        /// Azure Machine Learning Workspace Name
         /// </summary>
         [Input("workspaceName", required: true)]
         public Input<string> WorkspaceName { get; set; } = null!;

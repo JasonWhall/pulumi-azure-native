@@ -8,9 +8,11 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Uses Azure REST API version 2025-01-01-preview.
+ * Get InferencePool.
  *
- * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Uses Azure REST API version 2025-10-01-preview.
+ *
+ * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getInferencePool(args: GetInferencePoolArgs, opts?: pulumi.InvokeOptions): Promise<GetInferencePoolResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -31,11 +33,14 @@ export interface GetInferencePoolArgs {
      */
     resourceGroupName: string;
     /**
-     * Name of Azure Machine Learning workspace.
+     * Azure Machine Learning Workspace Name
      */
     workspaceName: string;
 }
 
+/**
+ * InferencePool is a preview-only resource.
+ */
 export interface GetInferencePoolResult {
     /**
      * The Azure API version of the resource.
@@ -50,10 +55,6 @@ export interface GetInferencePoolResult {
      */
     readonly identity?: outputs.machinelearningservices.ManagedServiceIdentityResponse;
     /**
-     * [Required] Additional attributes of the entity.
-     */
-    readonly inferencePoolProperties: outputs.machinelearningservices.InferencePoolResponse;
-    /**
      * Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
      */
     readonly kind?: string;
@@ -65,6 +66,10 @@ export interface GetInferencePoolResult {
      * The name of the resource
      */
     readonly name: string;
+    /**
+     * [Required] Additional attributes of the entity.
+     */
+    readonly properties: outputs.machinelearningservices.InferencePoolPropertiesResponse;
     /**
      * Sku details required for ARM contract for Autoscaling.
      */
@@ -83,9 +88,11 @@ export interface GetInferencePoolResult {
     readonly type: string;
 }
 /**
- * Uses Azure REST API version 2025-01-01-preview.
+ * Get InferencePool.
  *
- * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Uses Azure REST API version 2025-10-01-preview.
+ *
+ * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getInferencePoolOutput(args: GetInferencePoolOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetInferencePoolResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -106,7 +113,7 @@ export interface GetInferencePoolOutputArgs {
      */
     resourceGroupName: pulumi.Input<string>;
     /**
-     * Name of Azure Machine Learning workspace.
+     * Azure Machine Learning Workspace Name
      */
     workspaceName: pulumi.Input<string>;
 }

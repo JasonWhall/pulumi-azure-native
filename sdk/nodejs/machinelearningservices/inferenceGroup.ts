@@ -8,9 +8,11 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Uses Azure REST API version 2025-01-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+ * InferenceGroup is a preview-only resource.
  *
- * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Uses Azure REST API version 2025-10-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+ *
+ * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export class InferenceGroup extends pulumi.CustomResource {
     /**
@@ -48,10 +50,6 @@ export class InferenceGroup extends pulumi.CustomResource {
      */
     declare public readonly identity: pulumi.Output<outputs.machinelearningservices.ManagedServiceIdentityResponse | undefined>;
     /**
-     * [Required] Additional attributes of the entity.
-     */
-    declare public readonly inferenceGroupProperties: pulumi.Output<outputs.machinelearningservices.InferenceGroupResponse>;
-    /**
      * Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
      */
     declare public readonly kind: pulumi.Output<string | undefined>;
@@ -63,6 +61,10 @@ export class InferenceGroup extends pulumi.CustomResource {
      * The name of the resource
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
+    /**
+     * [Required] Additional attributes of the entity.
+     */
+    declare public readonly properties: pulumi.Output<outputs.machinelearningservices.InferenceGroupPropertiesResponse>;
     /**
      * Sku details required for ARM contract for Autoscaling.
      */
@@ -91,11 +93,11 @@ export class InferenceGroup extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if (args?.inferenceGroupProperties === undefined && !opts.urn) {
-                throw new Error("Missing required property 'inferenceGroupProperties'");
-            }
             if (args?.poolName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'poolName'");
+            }
+            if (args?.properties === undefined && !opts.urn) {
+                throw new Error("Missing required property 'properties'");
             }
             if (args?.resourceGroupName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'resourceGroupName'");
@@ -105,10 +107,10 @@ export class InferenceGroup extends pulumi.CustomResource {
             }
             resourceInputs["groupName"] = args?.groupName;
             resourceInputs["identity"] = args?.identity;
-            resourceInputs["inferenceGroupProperties"] = args ? (args.inferenceGroupProperties ? pulumi.output(args.inferenceGroupProperties).apply(inputs.machinelearningservices.inferenceGroupArgsProvideDefaults) : undefined) : undefined;
             resourceInputs["kind"] = args?.kind;
             resourceInputs["location"] = args?.location;
             resourceInputs["poolName"] = args?.poolName;
+            resourceInputs["properties"] = args ? (args.properties ? pulumi.output(args.properties).apply(inputs.machinelearningservices.inferenceGroupPropertiesArgsProvideDefaults) : undefined) : undefined;
             resourceInputs["resourceGroupName"] = args?.resourceGroupName;
             resourceInputs["sku"] = args?.sku;
             resourceInputs["tags"] = args?.tags;
@@ -120,10 +122,10 @@ export class InferenceGroup extends pulumi.CustomResource {
         } else {
             resourceInputs["azureApiVersion"] = undefined /*out*/;
             resourceInputs["identity"] = undefined /*out*/;
-            resourceInputs["inferenceGroupProperties"] = undefined /*out*/;
             resourceInputs["kind"] = undefined /*out*/;
             resourceInputs["location"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
+            resourceInputs["properties"] = undefined /*out*/;
             resourceInputs["sku"] = undefined /*out*/;
             resourceInputs["systemData"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
@@ -141,17 +143,13 @@ export class InferenceGroup extends pulumi.CustomResource {
  */
 export interface InferenceGroupArgs {
     /**
-     * InferenceGroup name.
+     * Inference Group name.
      */
     groupName?: pulumi.Input<string>;
     /**
      * Managed service identity (system assigned and/or user assigned identities)
      */
     identity?: pulumi.Input<inputs.machinelearningservices.ManagedServiceIdentityArgs>;
-    /**
-     * [Required] Additional attributes of the entity.
-     */
-    inferenceGroupProperties: pulumi.Input<inputs.machinelearningservices.InferenceGroupArgs>;
     /**
      * Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
      */
@@ -161,9 +159,13 @@ export interface InferenceGroupArgs {
      */
     location?: pulumi.Input<string>;
     /**
-     * InferencePool name.
+     * Pool name.
      */
     poolName: pulumi.Input<string>;
+    /**
+     * [Required] Additional attributes of the entity.
+     */
+    properties: pulumi.Input<inputs.machinelearningservices.InferenceGroupPropertiesArgs>;
     /**
      * The name of the resource group. The name is case insensitive.
      */

@@ -5,11 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * A paginated list of String entities.
+ * List delta models associated with the InferenceGroup and the target base model.
  *
- * Uses Azure REST API version 2025-01-01-preview.
+ * Uses Azure REST API version 2025-10-01-preview.
  *
- * Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function listInferenceGroupDeltaModelsAsync(args: ListInferenceGroupDeltaModelsAsyncArgs, opts?: pulumi.InvokeOptions): Promise<ListInferenceGroupDeltaModelsAsyncResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -30,11 +30,11 @@ export interface ListInferenceGroupDeltaModelsAsyncArgs {
      */
     count?: number;
     /**
-     * InferenceGroup name.
+     * Inference Group name.
      */
     groupName: string;
     /**
-     * InferencePool name.
+     * Pool name.
      */
     poolName: string;
     /**
@@ -60,20 +60,20 @@ export interface ListInferenceGroupDeltaModelsAsyncArgs {
  */
 export interface ListInferenceGroupDeltaModelsAsyncResult {
     /**
-     * The link to the next page of String objects. If null, there are no additional pages.
+     * The link to the next page of items
      */
     readonly nextLink?: string;
     /**
-     * An array of objects of type String.
+     * The Stringforlist items on this page
      */
-    readonly value?: string[];
+    readonly value: string[];
 }
 /**
- * A paginated list of String entities.
+ * List delta models associated with the InferenceGroup and the target base model.
  *
- * Uses Azure REST API version 2025-01-01-preview.
+ * Uses Azure REST API version 2025-10-01-preview.
  *
- * Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function listInferenceGroupDeltaModelsAsyncOutput(args: ListInferenceGroupDeltaModelsAsyncOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<ListInferenceGroupDeltaModelsAsyncResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -94,11 +94,11 @@ export interface ListInferenceGroupDeltaModelsAsyncOutputArgs {
      */
     count?: pulumi.Input<number>;
     /**
-     * InferenceGroup name.
+     * Inference Group name.
      */
     groupName: pulumi.Input<string>;
     /**
-     * InferencePool name.
+     * Pool name.
      */
     poolName: pulumi.Input<string>;
     /**

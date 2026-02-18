@@ -8,9 +8,11 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Uses Azure REST API version 2025-01-01-preview.
+ * Get models under the Azure ML workspace for all Azure OpenAI connections that the user can deploy.
  *
- * Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Uses Azure REST API version 2025-10-01-preview.
+ *
+ * Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function listConnectionAllModels(args: ListConnectionAllModelsArgs, opts?: pulumi.InvokeOptions): Promise<ListConnectionAllModelsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -31,20 +33,25 @@ export interface ListConnectionAllModelsArgs {
     workspaceName: string;
 }
 
+/**
+ * Paged collection of EndpointModelProperties items
+ */
 export interface ListConnectionAllModelsResult {
     /**
-     * The link to the next page constructed using the continuationToken.  If null, there are no additional pages.
+     * The link to the next page of items
      */
     readonly nextLink?: string;
     /**
-     * List of models.
+     * The EndpointModelProperties items on this page
      */
-    readonly value?: outputs.machinelearningservices.EndpointModelPropertiesResponse[];
+    readonly value: outputs.machinelearningservices.EndpointModelPropertiesResponse[];
 }
 /**
- * Uses Azure REST API version 2025-01-01-preview.
+ * Get models under the Azure ML workspace for all Azure OpenAI connections that the user can deploy.
  *
- * Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Uses Azure REST API version 2025-10-01-preview.
+ *
+ * Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function listConnectionAllModelsOutput(args: ListConnectionAllModelsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<ListConnectionAllModelsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

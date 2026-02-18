@@ -8,9 +8,11 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Uses Azure REST API version 2025-01-01-preview.
+ * Get InferenceGroup.
  *
- * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Uses Azure REST API version 2025-10-01-preview.
+ *
+ * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getInferenceGroup(args: GetInferenceGroupArgs, opts?: pulumi.InvokeOptions): Promise<GetInferenceGroupResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -24,11 +26,11 @@ export function getInferenceGroup(args: GetInferenceGroupArgs, opts?: pulumi.Inv
 
 export interface GetInferenceGroupArgs {
     /**
-     * InferenceGroup name.
+     * Inference Group name.
      */
     groupName: string;
     /**
-     * InferencePool name.
+     * Pool name.
      */
     poolName: string;
     /**
@@ -41,6 +43,9 @@ export interface GetInferenceGroupArgs {
     workspaceName: string;
 }
 
+/**
+ * InferenceGroup is a preview-only resource.
+ */
 export interface GetInferenceGroupResult {
     /**
      * The Azure API version of the resource.
@@ -55,10 +60,6 @@ export interface GetInferenceGroupResult {
      */
     readonly identity?: outputs.machinelearningservices.ManagedServiceIdentityResponse;
     /**
-     * [Required] Additional attributes of the entity.
-     */
-    readonly inferenceGroupProperties: outputs.machinelearningservices.InferenceGroupResponse;
-    /**
      * Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
      */
     readonly kind?: string;
@@ -70,6 +71,10 @@ export interface GetInferenceGroupResult {
      * The name of the resource
      */
     readonly name: string;
+    /**
+     * [Required] Additional attributes of the entity.
+     */
+    readonly properties: outputs.machinelearningservices.InferenceGroupPropertiesResponse;
     /**
      * Sku details required for ARM contract for Autoscaling.
      */
@@ -88,9 +93,11 @@ export interface GetInferenceGroupResult {
     readonly type: string;
 }
 /**
- * Uses Azure REST API version 2025-01-01-preview.
+ * Get InferenceGroup.
  *
- * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Uses Azure REST API version 2025-10-01-preview.
+ *
+ * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getInferenceGroupOutput(args: GetInferenceGroupOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetInferenceGroupResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -104,11 +111,11 @@ export function getInferenceGroupOutput(args: GetInferenceGroupOutputArgs, opts?
 
 export interface GetInferenceGroupOutputArgs {
     /**
-     * InferenceGroup name.
+     * Inference Group name.
      */
     groupName: pulumi.Input<string>;
     /**
-     * InferencePool name.
+     * Pool name.
      */
     poolName: pulumi.Input<string>;
     /**

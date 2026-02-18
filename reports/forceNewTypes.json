@@ -11154,7 +11154,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "ComponentVersion",
-    "ReferenceName": "ComponentVersion",
+    "ReferenceName": "ComponentVersionProperties",
     "Property": "componentSpec"
   },
   {
@@ -11329,7 +11329,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "DataVersion",
-    "ReferenceName": "DataVersionBase",
+    "ReferenceName": "DataVersionBaseProperties",
     "Property": "dataUri"
   },
   {
@@ -11350,7 +11350,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "DataVersion",
-    "ReferenceName": "DataVersionBase",
+    "ReferenceName": "DataVersionBaseProperties",
     "Property": "dataUri"
   },
   {
@@ -11371,7 +11371,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "DataVersion",
-    "ReferenceName": "DataVersionBase",
+    "ReferenceName": "DataVersionBaseProperties",
     "Property": "dataUri"
   },
   {
@@ -11413,14 +11413,14 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Datastore",
-    "ReferenceName": "ServiceDataAccessAuthIdentity",
+    "ReferenceName": "AzureBlobDatastore",
     "Property": "serviceDataAccessAuthIdentity"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Datastore",
-    "ReferenceName": "ServiceDataAccessAuthIdentity",
+    "ReferenceName": "AzureDataLakeGen1Datastore",
     "Property": "serviceDataAccessAuthIdentity"
   },
   {
@@ -11462,7 +11462,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Datastore",
-    "ReferenceName": "ServiceDataAccessAuthIdentity",
+    "ReferenceName": "AzureDataLakeGen2Datastore",
     "Property": "serviceDataAccessAuthIdentity"
   },
   {
@@ -11497,7 +11497,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Datastore",
-    "ReferenceName": "ServiceDataAccessAuthIdentity",
+    "ReferenceName": "AzureFileDatastore",
     "Property": "serviceDataAccessAuthIdentity"
   },
   {
@@ -11532,7 +11532,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Datastore",
-    "ReferenceName": "ServiceDataAccessAuthIdentity",
+    "ReferenceName": "OneLakeDatastore",
     "Property": "serviceDataAccessAuthIdentity"
   },
   {
@@ -11595,7 +11595,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "EnvironmentVersion",
-    "ReferenceName": "AutoRebuildSetting",
+    "ReferenceName": "EnvironmentVersionProperties",
     "Property": "autoRebuild"
   },
   {
@@ -11623,14 +11623,14 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "EnvironmentVersion",
-    "ReferenceName": "EnvironmentVersion",
+    "ReferenceName": "EnvironmentVersionProperties",
     "Property": "condaFile"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "EnvironmentVersion",
-    "ReferenceName": "EnvironmentVersion",
+    "ReferenceName": "EnvironmentVersionProperties",
     "Property": "image"
   },
   {
@@ -11644,7 +11644,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "EnvironmentVersion",
-    "ReferenceName": "OperatingSystemType",
+    "ReferenceName": "EnvironmentVersionProperties",
     "Property": "osType"
   },
   {
@@ -11714,7 +11714,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "CustomModelJobOutput",
     "Property": "mode"
   },
   {
@@ -11735,7 +11735,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "MLFlowModelJobOutput",
     "Property": "mode"
   },
   {
@@ -11756,7 +11756,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "MLTableJobOutput",
     "Property": "mode"
   },
   {
@@ -11777,7 +11777,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "TritonModelJobOutput",
     "Property": "mode"
   },
   {
@@ -11798,7 +11798,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "UriFileJobOutput",
     "Property": "mode"
   },
   {
@@ -11819,7 +11819,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "UriFolderJobOutput",
     "Property": "mode"
   },
   {
@@ -11847,7 +11847,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobTier",
+    "ReferenceName": "QueueSettings",
     "Property": "jobTier"
   },
   {
@@ -11863,6 +11863,13 @@
     "ResourceName": "Job",
     "ReferenceName": "JobResourceConfiguration",
     "Property": "dockerArgs"
+  },
+  {
+    "VersionedModule": "machinelearningservices",
+    "Module": "MachineLearningServices",
+    "ResourceName": "Job",
+    "ReferenceName": "JobResourceConfiguration",
+    "Property": "dockerArgsList"
   },
   {
     "VersionedModule": "machinelearningservices",
@@ -11917,7 +11924,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "MLTableJobInput",
     "Property": "mode"
   },
   {
@@ -12008,7 +12015,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "MLFlowModelJobInput",
     "Property": "mode"
   },
   {
@@ -12085,28 +12092,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -12120,14 +12127,14 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "ManagedIdentity",
+    "ReferenceName": "Azure.Core.uuid",
     "Property": "clientId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "ManagedIdentity",
+    "ReferenceName": "Azure.Core.uuid",
     "Property": "objectId"
   },
   {
@@ -12302,7 +12309,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "CustomModelJobInput",
     "Property": "mode"
   },
   {
@@ -12337,7 +12344,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "TritonModelJobInput",
     "Property": "mode"
   },
   {
@@ -12358,7 +12365,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "UriFileJobInput",
     "Property": "mode"
   },
   {
@@ -12379,7 +12386,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "UriFolderJobInput",
     "Property": "mode"
   },
   {
@@ -12435,28 +12442,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -12512,28 +12519,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -12694,28 +12701,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -12799,28 +12806,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Job",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -13079,7 +13086,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "OnlineDeployment",
-    "ReferenceName": "OnlineDeployment",
+    "ReferenceName": "OnlineDeploymentProperties",
     "Property": "instanceType"
   },
   {
@@ -13100,7 +13107,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "OnlineDeployment",
-    "ReferenceName": "OnlineDeployment",
+    "ReferenceName": "OnlineDeploymentProperties",
     "Property": "instanceType"
   },
   {
@@ -13142,7 +13149,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "RegistryComponentVersion",
-    "ReferenceName": "ComponentVersion",
+    "ReferenceName": "ComponentVersionProperties",
     "Property": "componentSpec"
   },
   {
@@ -13177,7 +13184,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "RegistryDataVersion",
-    "ReferenceName": "DataVersionBase",
+    "ReferenceName": "DataVersionBaseProperties",
     "Property": "dataUri"
   },
   {
@@ -13198,7 +13205,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "RegistryDataVersion",
-    "ReferenceName": "DataVersionBase",
+    "ReferenceName": "DataVersionBaseProperties",
     "Property": "dataUri"
   },
   {
@@ -13219,7 +13226,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "RegistryDataVersion",
-    "ReferenceName": "DataVersionBase",
+    "ReferenceName": "DataVersionBaseProperties",
     "Property": "dataUri"
   },
   {
@@ -13233,7 +13240,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "RegistryEnvironmentVersion",
-    "ReferenceName": "AutoRebuildSetting",
+    "ReferenceName": "EnvironmentVersionProperties",
     "Property": "autoRebuild"
   },
   {
@@ -13261,14 +13268,14 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "RegistryEnvironmentVersion",
-    "ReferenceName": "EnvironmentVersion",
+    "ReferenceName": "EnvironmentVersionProperties",
     "Property": "condaFile"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "RegistryEnvironmentVersion",
-    "ReferenceName": "EnvironmentVersion",
+    "ReferenceName": "EnvironmentVersionProperties",
     "Property": "image"
   },
   {
@@ -13282,7 +13289,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "RegistryEnvironmentVersion",
-    "ReferenceName": "OperatingSystemType",
+    "ReferenceName": "EnvironmentVersionProperties",
     "Property": "osType"
   },
   {
@@ -13562,7 +13569,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "CustomModelJobInput",
     "Property": "mode"
   },
   {
@@ -13597,7 +13604,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "MLFlowModelJobInput",
     "Property": "mode"
   },
   {
@@ -13618,7 +13625,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "MLTableJobInput",
     "Property": "mode"
   },
   {
@@ -13639,7 +13646,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "TritonModelJobInput",
     "Property": "mode"
   },
   {
@@ -13660,7 +13667,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "UriFileJobInput",
     "Property": "mode"
   },
   {
@@ -13681,7 +13688,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "InputDeliveryMode",
+    "ReferenceName": "UriFolderJobInput",
     "Property": "mode"
   },
   {
@@ -14150,7 +14157,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "CustomModelJobOutput",
     "Property": "mode"
   },
   {
@@ -14171,7 +14178,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "MLFlowModelJobOutput",
     "Property": "mode"
   },
   {
@@ -14192,7 +14199,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "MLTableJobOutput",
     "Property": "mode"
   },
   {
@@ -14213,7 +14220,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "TritonModelJobOutput",
     "Property": "mode"
   },
   {
@@ -14234,7 +14241,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "UriFileJobOutput",
     "Property": "mode"
   },
   {
@@ -14255,7 +14262,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "OutputDeliveryMode",
+    "ReferenceName": "UriFolderJobOutput",
     "Property": "mode"
   },
   {
@@ -14283,7 +14290,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobTier",
+    "ReferenceName": "QueueSettings",
     "Property": "jobTier"
   },
   {
@@ -14299,6 +14306,13 @@
     "ResourceName": "Schedule",
     "ReferenceName": "JobResourceConfiguration",
     "Property": "dockerArgs"
+  },
+  {
+    "VersionedModule": "machinelearningservices",
+    "Module": "MachineLearningServices",
+    "ResourceName": "Schedule",
+    "ReferenceName": "JobResourceConfiguration",
+    "Property": "dockerArgsList"
   },
   {
     "VersionedModule": "machinelearningservices",
@@ -14479,28 +14493,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -14514,14 +14528,14 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "ManagedIdentity",
+    "ReferenceName": "Azure.Core.uuid",
     "Property": "clientId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "ManagedIdentity",
+    "ReferenceName": "Azure.Core.uuid",
     "Property": "objectId"
   },
   {
@@ -14731,28 +14745,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -14808,28 +14822,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -14990,28 +15004,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -15095,28 +15109,28 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "componentId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "computeId"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "displayName"
   },
   {
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "JobBase",
+    "ReferenceName": "JobBaseProperties",
     "Property": "experimentName"
   },
   {
@@ -15137,7 +15151,7 @@
     "VersionedModule": "machinelearningservices",
     "Module": "MachineLearningServices",
     "ResourceName": "Schedule",
-    "ReferenceName": "Schedule",
+    "ReferenceName": "ScheduleProperties",
     "Property": "displayName"
   },
   {

@@ -12,6 +12,9 @@ namespace Pulumi.AzureNative.MachineLearningServices.Inputs
 
     public sealed class ManagedOnlineEndpointDeploymentResourcePropertiesArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Enum to determine endpoint compute type.
+        /// </summary>
         [Input("endpointComputeType")]
         public InputUnion<string, Pulumi.AzureNative.MachineLearningServices.EndpointComputeType>? EndpointComputeType { get; set; }
 

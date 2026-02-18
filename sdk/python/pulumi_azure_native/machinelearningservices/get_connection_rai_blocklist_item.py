@@ -24,6 +24,9 @@ __all__ = [
 
 @pulumi.output_type
 class GetConnectionRaiBlocklistItemResult:
+    """
+    RaiBlocklistItemPropertiesBasicResource is a preview-only resource.
+    """
     def __init__(__self__, azure_api_version=None, id=None, name=None, properties=None, system_data=None, type=None):
         if azure_api_version and not isinstance(azure_api_version, str):
             raise TypeError("Expected argument 'azure_api_version' to be a str")
@@ -114,9 +117,11 @@ def get_connection_rai_blocklist_item(connection_name: Optional[_builtins.str] =
                                       workspace_name: Optional[_builtins.str] = None,
                                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetConnectionRaiBlocklistItemResult:
     """
-    Uses Azure REST API version 2025-01-01-preview.
+    Gets the specified custom blocklist item associated with the Azure OpenAI connection.
 
-    Other available API versions: 2024-07-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2024-07-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param _builtins.str connection_name: Friendly name of the workspace connection
@@ -148,9 +153,11 @@ def get_connection_rai_blocklist_item_output(connection_name: Optional[pulumi.In
                                              workspace_name: Optional[pulumi.Input[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionRaiBlocklistItemResult]:
     """
-    Uses Azure REST API version 2025-01-01-preview.
+    Gets the specified custom blocklist item associated with the Azure OpenAI connection.
 
-    Other available API versions: 2024-07-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2024-07-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param _builtins.str connection_name: Friendly name of the workspace connection

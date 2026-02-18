@@ -13,6 +13,9 @@ namespace Pulumi.AzureNative.MachineLearningServices.Outputs
     [OutputType]
     public sealed class ManagedOnlineEndpointDeploymentResourcePropertiesResponse
     {
+        /// <summary>
+        /// Enum to determine endpoint compute type.
+        /// </summary>
         public readonly string? EndpointComputeType;
         /// <summary>
         /// The failure reason if the creation failed.

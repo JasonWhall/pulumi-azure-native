@@ -77,13 +77,15 @@ def get_inference_group_status(group_name: Optional[_builtins.str] = None,
                                workspace_name: Optional[_builtins.str] = None,
                                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetInferenceGroupStatusResult:
     """
-    Uses Azure REST API version 2025-01-01-preview.
+    Retrieve inference group status.
 
-    Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
-    :param _builtins.str group_name: InferenceGroup name.
-    :param _builtins.str pool_name: InferencePool name.
+    :param _builtins.str group_name: Inference Group name.
+    :param _builtins.str pool_name: Pool name.
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str workspace_name: Name of Azure Machine Learning workspace.
     """
@@ -105,13 +107,15 @@ def get_inference_group_status_output(group_name: Optional[pulumi.Input[_builtin
                                       workspace_name: Optional[pulumi.Input[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceGroupStatusResult]:
     """
-    Uses Azure REST API version 2025-01-01-preview.
+    Retrieve inference group status.
 
-    Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
-    :param _builtins.str group_name: InferenceGroup name.
-    :param _builtins.str pool_name: InferencePool name.
+    :param _builtins.str group_name: Inference Group name.
+    :param _builtins.str pool_name: Pool name.
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str workspace_name: Name of Azure Machine Learning workspace.
     """

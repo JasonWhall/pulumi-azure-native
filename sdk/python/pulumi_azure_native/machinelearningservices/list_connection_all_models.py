@@ -24,6 +24,9 @@ __all__ = [
 
 @pulumi.output_type
 class ListConnectionAllModelsResult:
+    """
+    Paged collection of EndpointModelProperties items
+    """
     def __init__(__self__, next_link=None, value=None):
         if next_link and not isinstance(next_link, str):
             raise TypeError("Expected argument 'next_link' to be a str")
@@ -36,15 +39,15 @@ class ListConnectionAllModelsResult:
     @pulumi.getter(name="nextLink")
     def next_link(self) -> Optional[_builtins.str]:
         """
-        The link to the next page constructed using the continuationToken.  If null, there are no additional pages.
+        The link to the next page of items
         """
         return pulumi.get(self, "next_link")
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[Sequence['outputs.EndpointModelPropertiesResponse']]:
+    def value(self) -> Sequence['outputs.EndpointModelPropertiesResponse']:
         """
-        List of models.
+        The EndpointModelProperties items on this page
         """
         return pulumi.get(self, "value")
 
@@ -63,9 +66,11 @@ def list_connection_all_models(resource_group_name: Optional[_builtins.str] = No
                                workspace_name: Optional[_builtins.str] = None,
                                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableListConnectionAllModelsResult:
     """
-    Uses Azure REST API version 2025-01-01-preview.
+    Get models under the Azure ML workspace for all Azure OpenAI connections that the user can deploy.
 
-    Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
@@ -84,9 +89,11 @@ def list_connection_all_models_output(resource_group_name: Optional[pulumi.Input
                                       workspace_name: Optional[pulumi.Input[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListConnectionAllModelsResult]:
     """
-    Uses Azure REST API version 2025-01-01-preview.
+    Get models under the Azure ML workspace for all Azure OpenAI connections that the user can deploy.
 
-    Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.

@@ -10,9 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.AzureNative.MachineLearningServices
 {
     /// <summary>
-    /// Uses Azure REST API version 2025-01-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+    /// InferenceEndpoint is a preview-only resource.
     /// 
-    /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    /// Uses Azure REST API version 2025-10-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+    /// 
+    /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
     /// </summary>
     [AzureNativeResourceType("azure-native:machinelearningservices:InferenceEndpoint")]
     public partial class InferenceEndpoint : global::Pulumi.CustomResource
@@ -28,12 +30,6 @@ namespace Pulumi.AzureNative.MachineLearningServices
         /// </summary>
         [Output("identity")]
         public Output<Outputs.ManagedServiceIdentityResponse?> Identity { get; private set; } = null!;
-
-        /// <summary>
-        /// [Required] Additional attributes of the entity.
-        /// </summary>
-        [Output("inferenceEndpointProperties")]
-        public Output<Outputs.InferenceEndpointResponse> InferenceEndpointProperties { get; private set; } = null!;
 
         /// <summary>
         /// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
@@ -52,6 +48,12 @@ namespace Pulumi.AzureNative.MachineLearningServices
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// [Required] Additional attributes of the entity.
+        /// </summary>
+        [Output("properties")]
+        public Output<Outputs.InferenceEndpointPropertiesResponse> Properties { get; private set; } = null!;
 
         /// <summary>
         /// Sku details required for ARM contract for Autoscaling.
@@ -134,7 +136,7 @@ namespace Pulumi.AzureNative.MachineLearningServices
     public sealed class InferenceEndpointArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// InferenceEndpoint name.
+        /// Inference Endpoint name.
         /// </summary>
         [Input("endpointName")]
         public Input<string>? EndpointName { get; set; }
@@ -144,12 +146,6 @@ namespace Pulumi.AzureNative.MachineLearningServices
         /// </summary>
         [Input("identity")]
         public Input<Inputs.ManagedServiceIdentityArgs>? Identity { get; set; }
-
-        /// <summary>
-        /// [Required] Additional attributes of the entity.
-        /// </summary>
-        [Input("inferenceEndpointProperties", required: true)]
-        public Input<Inputs.InferenceEndpointArgs> InferenceEndpointProperties { get; set; } = null!;
 
         /// <summary>
         /// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
@@ -164,10 +160,16 @@ namespace Pulumi.AzureNative.MachineLearningServices
         public Input<string>? Location { get; set; }
 
         /// <summary>
-        /// InferencePool name.
+        /// Pool name.
         /// </summary>
         [Input("poolName", required: true)]
         public Input<string> PoolName { get; set; } = null!;
+
+        /// <summary>
+        /// [Required] Additional attributes of the entity.
+        /// </summary>
+        [Input("properties", required: true)]
+        public Input<Inputs.InferenceEndpointPropertiesArgs> Properties { get; set; } = null!;
 
         /// <summary>
         /// The name of the resource group. The name is case insensitive.

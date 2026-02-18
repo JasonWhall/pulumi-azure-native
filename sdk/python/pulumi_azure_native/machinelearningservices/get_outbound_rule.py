@@ -24,6 +24,9 @@ __all__ = [
 
 @pulumi.output_type
 class GetOutboundRuleResult:
+    """
+    Concrete proxy resource types can be created by aliasing this type using a specific property type.
+    """
     def __init__(__self__, azure_api_version=None, id=None, name=None, properties=None, system_data=None, type=None):
         if azure_api_version and not isinstance(azure_api_version, str):
             raise TypeError("Expected argument 'azure_api_version' to be a str")
@@ -113,9 +116,11 @@ def get_outbound_rule(managed_network_name: Optional[_builtins.str] = None,
                       workspace_name: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetOutboundRuleResult:
     """
-    Uses Azure REST API version 2025-04-01-preview.
+    The GET API for retrieveing a single outbound rule of the managed network associated with the machine learning workspace.
 
-    Other available API versions: 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param _builtins.str managed_network_name: Name of the managedNetwork associated with the workspace. Only 'default' is supported.
@@ -144,9 +149,11 @@ def get_outbound_rule_output(managed_network_name: Optional[pulumi.Input[_builti
                              workspace_name: Optional[pulumi.Input[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOutboundRuleResult]:
     """
-    Uses Azure REST API version 2025-04-01-preview.
+    The GET API for retrieveing a single outbound rule of the managed network associated with the machine learning workspace.
 
-    Other available API versions: 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Uses Azure REST API version 2025-10-01-preview.
+
+    Other available API versions: 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param _builtins.str managed_network_name: Name of the managedNetwork associated with the workspace. Only 'default' is supported.

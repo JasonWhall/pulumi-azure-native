@@ -12,31 +12,31 @@ namespace Pulumi.AzureNative.MachineLearningServices
     public static class ListInferenceGroupDeltaModelsAsync
     {
         /// <summary>
-        /// A paginated list of String entities.
+        /// List delta models associated with the InferenceGroup and the target base model.
         /// 
-        /// Uses Azure REST API version 2025-01-01-preview.
+        /// Uses Azure REST API version 2025-10-01-preview.
         /// 
-        /// Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        /// Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
         /// </summary>
         public static Task<ListInferenceGroupDeltaModelsAsyncResult> InvokeAsync(ListInferenceGroupDeltaModelsAsyncArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<ListInferenceGroupDeltaModelsAsyncResult>("azure-native:machinelearningservices:listInferenceGroupDeltaModelsAsync", args ?? new ListInferenceGroupDeltaModelsAsyncArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A paginated list of String entities.
+        /// List delta models associated with the InferenceGroup and the target base model.
         /// 
-        /// Uses Azure REST API version 2025-01-01-preview.
+        /// Uses Azure REST API version 2025-10-01-preview.
         /// 
-        /// Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        /// Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
         /// </summary>
         public static Output<ListInferenceGroupDeltaModelsAsyncResult> Invoke(ListInferenceGroupDeltaModelsAsyncInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<ListInferenceGroupDeltaModelsAsyncResult>("azure-native:machinelearningservices:listInferenceGroupDeltaModelsAsync", args ?? new ListInferenceGroupDeltaModelsAsyncInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A paginated list of String entities.
+        /// List delta models associated with the InferenceGroup and the target base model.
         /// 
-        /// Uses Azure REST API version 2025-01-01-preview.
+        /// Uses Azure REST API version 2025-10-01-preview.
         /// 
-        /// Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        /// Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
         /// </summary>
         public static Output<ListInferenceGroupDeltaModelsAsyncResult> Invoke(ListInferenceGroupDeltaModelsAsyncInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<ListInferenceGroupDeltaModelsAsyncResult>("azure-native:machinelearningservices:listInferenceGroupDeltaModelsAsync", args ?? new ListInferenceGroupDeltaModelsAsyncInvokeArgs(), options.WithDefaults());
@@ -52,13 +52,13 @@ namespace Pulumi.AzureNative.MachineLearningServices
         public int? Count { get; set; }
 
         /// <summary>
-        /// InferenceGroup name.
+        /// Inference Group name.
         /// </summary>
         [Input("groupName", required: true)]
         public string GroupName { get; set; } = null!;
 
         /// <summary>
-        /// InferencePool name.
+        /// Pool name.
         /// </summary>
         [Input("poolName", required: true)]
         public string PoolName { get; set; } = null!;
@@ -103,13 +103,13 @@ namespace Pulumi.AzureNative.MachineLearningServices
         public Input<int>? Count { get; set; }
 
         /// <summary>
-        /// InferenceGroup name.
+        /// Inference Group name.
         /// </summary>
         [Input("groupName", required: true)]
         public Input<string> GroupName { get; set; } = null!;
 
         /// <summary>
-        /// InferencePool name.
+        /// Pool name.
         /// </summary>
         [Input("poolName", required: true)]
         public Input<string> PoolName { get; set; } = null!;
@@ -150,11 +150,11 @@ namespace Pulumi.AzureNative.MachineLearningServices
     public sealed class ListInferenceGroupDeltaModelsAsyncResult
     {
         /// <summary>
-        /// The link to the next page of String objects. If null, there are no additional pages.
+        /// The link to the next page of items
         /// </summary>
         public readonly string? NextLink;
         /// <summary>
-        /// An array of objects of type String.
+        /// The Stringforlist items on this page
         /// </summary>
         public readonly ImmutableArray<string> Value;
 

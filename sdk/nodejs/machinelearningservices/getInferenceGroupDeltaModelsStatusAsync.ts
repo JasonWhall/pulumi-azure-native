@@ -8,11 +8,11 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Contract returning to user the delta models.
+ * Retrieve status of delta models associated with the InferenceGroup and the target base model.
  *
- * Uses Azure REST API version 2025-01-01-preview.
+ * Uses Azure REST API version 2025-10-01-preview.
  *
- * Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getInferenceGroupDeltaModelsStatusAsync(args: GetInferenceGroupDeltaModelsStatusAsyncArgs, opts?: pulumi.InvokeOptions): Promise<GetInferenceGroupDeltaModelsStatusAsyncResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -32,11 +32,11 @@ export interface GetInferenceGroupDeltaModelsStatusAsyncArgs {
      */
     deltaModels?: string[];
     /**
-     * InferenceGroup name.
+     * Inference Group name.
      */
     groupName: string;
     /**
-     * InferencePool name.
+     * Pool name.
      */
     poolName: string;
     /**
@@ -79,11 +79,11 @@ export interface GetInferenceGroupDeltaModelsStatusAsyncResult {
     readonly targetBaseModel?: string;
 }
 /**
- * Contract returning to user the delta models.
+ * Retrieve status of delta models associated with the InferenceGroup and the target base model.
  *
- * Uses Azure REST API version 2025-01-01-preview.
+ * Uses Azure REST API version 2025-10-01-preview.
  *
- * Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getInferenceGroupDeltaModelsStatusAsyncOutput(args: GetInferenceGroupDeltaModelsStatusAsyncOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetInferenceGroupDeltaModelsStatusAsyncResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -103,11 +103,11 @@ export interface GetInferenceGroupDeltaModelsStatusAsyncOutputArgs {
      */
     deltaModels?: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * InferenceGroup name.
+     * Inference Group name.
      */
     groupName: pulumi.Input<string>;
     /**
-     * InferencePool name.
+     * Pool name.
      */
     poolName: pulumi.Input<string>;
     /**

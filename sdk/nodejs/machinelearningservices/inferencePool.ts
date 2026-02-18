@@ -8,9 +8,11 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Uses Azure REST API version 2025-01-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+ * InferencePool is a preview-only resource.
  *
- * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Uses Azure REST API version 2025-10-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+ *
+ * Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export class InferencePool extends pulumi.CustomResource {
     /**
@@ -48,10 +50,6 @@ export class InferencePool extends pulumi.CustomResource {
      */
     declare public readonly identity: pulumi.Output<outputs.machinelearningservices.ManagedServiceIdentityResponse | undefined>;
     /**
-     * [Required] Additional attributes of the entity.
-     */
-    declare public readonly inferencePoolProperties: pulumi.Output<outputs.machinelearningservices.InferencePoolResponse>;
-    /**
      * Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
      */
     declare public readonly kind: pulumi.Output<string | undefined>;
@@ -63,6 +61,10 @@ export class InferencePool extends pulumi.CustomResource {
      * The name of the resource
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
+    /**
+     * [Required] Additional attributes of the entity.
+     */
+    declare public readonly properties: pulumi.Output<outputs.machinelearningservices.InferencePoolPropertiesResponse>;
     /**
      * Sku details required for ARM contract for Autoscaling.
      */
@@ -91,8 +93,8 @@ export class InferencePool extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if (args?.inferencePoolProperties === undefined && !opts.urn) {
-                throw new Error("Missing required property 'inferencePoolProperties'");
+            if (args?.properties === undefined && !opts.urn) {
+                throw new Error("Missing required property 'properties'");
             }
             if (args?.resourceGroupName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'resourceGroupName'");
@@ -102,9 +104,9 @@ export class InferencePool extends pulumi.CustomResource {
             }
             resourceInputs["identity"] = args?.identity;
             resourceInputs["inferencePoolName"] = args?.inferencePoolName;
-            resourceInputs["inferencePoolProperties"] = args ? (args.inferencePoolProperties ? pulumi.output(args.inferencePoolProperties).apply(inputs.machinelearningservices.inferencePoolArgsProvideDefaults) : undefined) : undefined;
             resourceInputs["kind"] = args?.kind;
             resourceInputs["location"] = args?.location;
+            resourceInputs["properties"] = args ? (args.properties ? pulumi.output(args.properties).apply(inputs.machinelearningservices.inferencePoolPropertiesArgsProvideDefaults) : undefined) : undefined;
             resourceInputs["resourceGroupName"] = args?.resourceGroupName;
             resourceInputs["sku"] = args?.sku;
             resourceInputs["tags"] = args?.tags;
@@ -116,10 +118,10 @@ export class InferencePool extends pulumi.CustomResource {
         } else {
             resourceInputs["azureApiVersion"] = undefined /*out*/;
             resourceInputs["identity"] = undefined /*out*/;
-            resourceInputs["inferencePoolProperties"] = undefined /*out*/;
             resourceInputs["kind"] = undefined /*out*/;
             resourceInputs["location"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
+            resourceInputs["properties"] = undefined /*out*/;
             resourceInputs["sku"] = undefined /*out*/;
             resourceInputs["systemData"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
@@ -145,10 +147,6 @@ export interface InferencePoolArgs {
      */
     inferencePoolName?: pulumi.Input<string>;
     /**
-     * [Required] Additional attributes of the entity.
-     */
-    inferencePoolProperties: pulumi.Input<inputs.machinelearningservices.InferencePoolArgs>;
-    /**
      * Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
      */
     kind?: pulumi.Input<string>;
@@ -156,6 +154,10 @@ export interface InferencePoolArgs {
      * The geo-location where the resource lives
      */
     location?: pulumi.Input<string>;
+    /**
+     * [Required] Additional attributes of the entity.
+     */
+    properties: pulumi.Input<inputs.machinelearningservices.InferencePoolPropertiesArgs>;
     /**
      * The name of the resource group. The name is case insensitive.
      */
@@ -169,7 +171,7 @@ export interface InferencePoolArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     /**
-     * Name of Azure Machine Learning workspace.
+     * Azure Machine Learning Workspace Name
      */
     workspaceName: pulumi.Input<string>;
 }

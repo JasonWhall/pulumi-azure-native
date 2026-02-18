@@ -17,13 +17,13 @@ from . import outputs
 from ._enums import *
 from ._inputs import *
 
-__all__ = ['InferenceGroupInitArgs', 'InferenceGroup']
+__all__ = ['InferenceGroupArgs', 'InferenceGroup']
 
 @pulumi.input_type
-class InferenceGroupInitArgs:
+class InferenceGroupArgs:
     def __init__(__self__, *,
-                 inference_group_properties: pulumi.Input['InferenceGroupArgs'],
                  pool_name: pulumi.Input[_builtins.str],
+                 properties: pulumi.Input['InferenceGroupPropertiesArgs'],
                  resource_group_name: pulumi.Input[_builtins.str],
                  workspace_name: pulumi.Input[_builtins.str],
                  group_name: Optional[pulumi.Input[_builtins.str]] = None,
@@ -34,19 +34,19 @@ class InferenceGroupInitArgs:
                  tags: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a InferenceGroup resource.
-        :param pulumi.Input['InferenceGroupArgs'] inference_group_properties: [Required] Additional attributes of the entity.
-        :param pulumi.Input[_builtins.str] pool_name: InferencePool name.
+        :param pulumi.Input[_builtins.str] pool_name: Pool name.
+        :param pulumi.Input['InferenceGroupPropertiesArgs'] properties: [Required] Additional attributes of the entity.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
         :param pulumi.Input[_builtins.str] workspace_name: Name of Azure Machine Learning workspace.
-        :param pulumi.Input[_builtins.str] group_name: InferenceGroup name.
+        :param pulumi.Input[_builtins.str] group_name: Inference Group name.
         :param pulumi.Input['ManagedServiceIdentityArgs'] identity: Managed service identity (system assigned and/or user assigned identities)
         :param pulumi.Input[_builtins.str] kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
         :param pulumi.Input[_builtins.str] location: The geo-location where the resource lives
         :param pulumi.Input['SkuArgs'] sku: Sku details required for ARM contract for Autoscaling.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Resource tags.
         """
-        pulumi.set(__self__, "inference_group_properties", inference_group_properties)
         pulumi.set(__self__, "pool_name", pool_name)
+        pulumi.set(__self__, "properties", properties)
         pulumi.set(__self__, "resource_group_name", resource_group_name)
         pulumi.set(__self__, "workspace_name", workspace_name)
         if group_name is not None:
@@ -63,28 +63,28 @@ class InferenceGroupInitArgs:
             pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
-    @pulumi.getter(name="inferenceGroupProperties")
-    def inference_group_properties(self) -> pulumi.Input['InferenceGroupArgs']:
-        """
-        [Required] Additional attributes of the entity.
-        """
-        return pulumi.get(self, "inference_group_properties")
-
-    @inference_group_properties.setter
-    def inference_group_properties(self, value: pulumi.Input['InferenceGroupArgs']):
-        pulumi.set(self, "inference_group_properties", value)
-
-    @_builtins.property
     @pulumi.getter(name="poolName")
     def pool_name(self) -> pulumi.Input[_builtins.str]:
         """
-        InferencePool name.
+        Pool name.
         """
         return pulumi.get(self, "pool_name")
 
     @pool_name.setter
     def pool_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "pool_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> pulumi.Input['InferenceGroupPropertiesArgs']:
+        """
+        [Required] Additional attributes of the entity.
+        """
+        return pulumi.get(self, "properties")
+
+    @properties.setter
+    def properties(self, value: pulumi.Input['InferenceGroupPropertiesArgs']):
+        pulumi.set(self, "properties", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupName")
@@ -114,7 +114,7 @@ class InferenceGroupInitArgs:
     @pulumi.getter(name="groupName")
     def group_name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        InferenceGroup name.
+        Inference Group name.
         """
         return pulumi.get(self, "group_name")
 
@@ -191,28 +191,30 @@ class InferenceGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  group_name: Optional[pulumi.Input[_builtins.str]] = None,
                  identity: Optional[pulumi.Input[Union['ManagedServiceIdentityArgs', 'ManagedServiceIdentityArgsDict']]] = None,
-                 inference_group_properties: Optional[pulumi.Input[Union['InferenceGroupArgs', 'InferenceGroupArgsDict']]] = None,
                  kind: Optional[pulumi.Input[_builtins.str]] = None,
                  location: Optional[pulumi.Input[_builtins.str]] = None,
                  pool_name: Optional[pulumi.Input[_builtins.str]] = None,
+                 properties: Optional[pulumi.Input[Union['InferenceGroupPropertiesArgs', 'InferenceGroupPropertiesArgsDict']]] = None,
                  resource_group_name: Optional[pulumi.Input[_builtins.str]] = None,
                  sku: Optional[pulumi.Input[Union['SkuArgs', 'SkuArgsDict']]] = None,
                  tags: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  workspace_name: Optional[pulumi.Input[_builtins.str]] = None,
                  __props__=None):
         """
-        Uses Azure REST API version 2025-01-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+        InferenceGroup is a preview-only resource.
 
-        Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Uses Azure REST API version 2025-10-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+
+        Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] group_name: InferenceGroup name.
+        :param pulumi.Input[_builtins.str] group_name: Inference Group name.
         :param pulumi.Input[Union['ManagedServiceIdentityArgs', 'ManagedServiceIdentityArgsDict']] identity: Managed service identity (system assigned and/or user assigned identities)
-        :param pulumi.Input[Union['InferenceGroupArgs', 'InferenceGroupArgsDict']] inference_group_properties: [Required] Additional attributes of the entity.
         :param pulumi.Input[_builtins.str] kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
         :param pulumi.Input[_builtins.str] location: The geo-location where the resource lives
-        :param pulumi.Input[_builtins.str] pool_name: InferencePool name.
+        :param pulumi.Input[_builtins.str] pool_name: Pool name.
+        :param pulumi.Input[Union['InferenceGroupPropertiesArgs', 'InferenceGroupPropertiesArgsDict']] properties: [Required] Additional attributes of the entity.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
         :param pulumi.Input[Union['SkuArgs', 'SkuArgsDict']] sku: Sku details required for ARM contract for Autoscaling.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Resource tags.
@@ -222,20 +224,22 @@ class InferenceGroup(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: InferenceGroupInitArgs,
+                 args: InferenceGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Uses Azure REST API version 2025-01-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+        InferenceGroup is a preview-only resource.
 
-        Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Uses Azure REST API version 2025-10-01-preview. In version 2.x of the Azure Native provider, it used API version 2023-08-01-preview.
+
+        Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
-        :param InferenceGroupInitArgs args: The arguments to use to populate this resource's properties.
+        :param InferenceGroupArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
         """
         ...
     def __init__(__self__, resource_name: str, *args, **kwargs):
-        resource_args, opts = _utilities.get_resource_args_opts(InferenceGroupInitArgs, pulumi.ResourceOptions, *args, **kwargs)
+        resource_args, opts = _utilities.get_resource_args_opts(InferenceGroupArgs, pulumi.ResourceOptions, *args, **kwargs)
         if resource_args is not None:
             __self__._internal_init(resource_name, opts, **resource_args.__dict__)
         else:
@@ -246,10 +250,10 @@ class InferenceGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  group_name: Optional[pulumi.Input[_builtins.str]] = None,
                  identity: Optional[pulumi.Input[Union['ManagedServiceIdentityArgs', 'ManagedServiceIdentityArgsDict']]] = None,
-                 inference_group_properties: Optional[pulumi.Input[Union['InferenceGroupArgs', 'InferenceGroupArgsDict']]] = None,
                  kind: Optional[pulumi.Input[_builtins.str]] = None,
                  location: Optional[pulumi.Input[_builtins.str]] = None,
                  pool_name: Optional[pulumi.Input[_builtins.str]] = None,
+                 properties: Optional[pulumi.Input[Union['InferenceGroupPropertiesArgs', 'InferenceGroupPropertiesArgsDict']]] = None,
                  resource_group_name: Optional[pulumi.Input[_builtins.str]] = None,
                  sku: Optional[pulumi.Input[Union['SkuArgs', 'SkuArgsDict']]] = None,
                  tags: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -261,18 +265,18 @@ class InferenceGroup(pulumi.CustomResource):
         if opts.id is None:
             if __props__ is not None:
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
-            __props__ = InferenceGroupInitArgs.__new__(InferenceGroupInitArgs)
+            __props__ = InferenceGroupArgs.__new__(InferenceGroupArgs)
 
             __props__.__dict__["group_name"] = group_name
             __props__.__dict__["identity"] = identity
-            if inference_group_properties is None and not opts.urn:
-                raise TypeError("Missing required property 'inference_group_properties'")
-            __props__.__dict__["inference_group_properties"] = inference_group_properties
             __props__.__dict__["kind"] = kind
             __props__.__dict__["location"] = location
             if pool_name is None and not opts.urn:
                 raise TypeError("Missing required property 'pool_name'")
             __props__.__dict__["pool_name"] = pool_name
+            if properties is None and not opts.urn:
+                raise TypeError("Missing required property 'properties'")
+            __props__.__dict__["properties"] = properties
             if resource_group_name is None and not opts.urn:
                 raise TypeError("Missing required property 'resource_group_name'")
             __props__.__dict__["resource_group_name"] = resource_group_name
@@ -307,14 +311,14 @@ class InferenceGroup(pulumi.CustomResource):
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
-        __props__ = InferenceGroupInitArgs.__new__(InferenceGroupInitArgs)
+        __props__ = InferenceGroupArgs.__new__(InferenceGroupArgs)
 
         __props__.__dict__["azure_api_version"] = None
         __props__.__dict__["identity"] = None
-        __props__.__dict__["inference_group_properties"] = None
         __props__.__dict__["kind"] = None
         __props__.__dict__["location"] = None
         __props__.__dict__["name"] = None
+        __props__.__dict__["properties"] = None
         __props__.__dict__["sku"] = None
         __props__.__dict__["system_data"] = None
         __props__.__dict__["tags"] = None
@@ -336,14 +340,6 @@ class InferenceGroup(pulumi.CustomResource):
         Managed service identity (system assigned and/or user assigned identities)
         """
         return pulumi.get(self, "identity")
-
-    @_builtins.property
-    @pulumi.getter(name="inferenceGroupProperties")
-    def inference_group_properties(self) -> pulumi.Output['outputs.InferenceGroupResponse']:
-        """
-        [Required] Additional attributes of the entity.
-        """
-        return pulumi.get(self, "inference_group_properties")
 
     @_builtins.property
     @pulumi.getter
@@ -368,6 +364,14 @@ class InferenceGroup(pulumi.CustomResource):
         The name of the resource
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> pulumi.Output['outputs.InferenceGroupPropertiesResponse']:
+        """
+        [Required] Additional attributes of the entity.
+        """
+        return pulumi.get(self, "properties")
 
     @_builtins.property
     @pulumi.getter

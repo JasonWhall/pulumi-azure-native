@@ -38,15 +38,15 @@ class ListInferenceGroupDeltaModelsAsyncResult:
     @pulumi.getter(name="nextLink")
     def next_link(self) -> Optional[_builtins.str]:
         """
-        The link to the next page of String objects. If null, there are no additional pages.
+        The link to the next page of items
         """
         return pulumi.get(self, "next_link")
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[Sequence[_builtins.str]]:
+    def value(self) -> Sequence[_builtins.str]:
         """
-        An array of objects of type String.
+        The Stringforlist items on this page
         """
         return pulumi.get(self, "value")
 
@@ -70,16 +70,16 @@ def list_inference_group_delta_models_async(count: Optional[_builtins.int] = Non
                                             workspace_name: Optional[_builtins.str] = None,
                                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableListInferenceGroupDeltaModelsAsyncResult:
     """
-    A paginated list of String entities.
+    List delta models associated with the InferenceGroup and the target base model.
 
-    Uses Azure REST API version 2025-01-01-preview.
+    Uses Azure REST API version 2025-10-01-preview.
 
-    Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param _builtins.int count: Gets or sets number of delta models to return. Default: -1, means that all will be returned.
-    :param _builtins.str group_name: InferenceGroup name.
-    :param _builtins.str pool_name: InferencePool name.
+    :param _builtins.str group_name: Inference Group name.
+    :param _builtins.str pool_name: Pool name.
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str skip_token: Gets or sets skip token for paginated response.
     :param _builtins.str target_base_model: Gets or sets target base model.
@@ -108,16 +108,16 @@ def list_inference_group_delta_models_async_output(count: Optional[pulumi.Input[
                                                    workspace_name: Optional[pulumi.Input[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListInferenceGroupDeltaModelsAsyncResult]:
     """
-    A paginated list of String entities.
+    List delta models associated with the InferenceGroup and the target base model.
 
-    Uses Azure REST API version 2025-01-01-preview.
+    Uses Azure REST API version 2025-10-01-preview.
 
-    Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param _builtins.int count: Gets or sets number of delta models to return. Default: -1, means that all will be returned.
-    :param _builtins.str group_name: InferenceGroup name.
-    :param _builtins.str pool_name: InferencePool name.
+    :param _builtins.str group_name: Inference Group name.
+    :param _builtins.str pool_name: Pool name.
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str skip_token: Gets or sets skip token for paginated response.
     :param _builtins.str target_base_model: Gets or sets target base model.

@@ -122732,22 +122732,18 @@ export namespace machinelearningservices {
          * Category of the connection
          */
         category?: pulumi.Input<string | enums.machinelearningservices.ConnectionCategory>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -122849,22 +122845,18 @@ export namespace machinelearningservices {
          */
         category?: pulumi.Input<string | enums.machinelearningservices.ConnectionCategory>;
         credentials?: pulumi.Input<inputs.machinelearningservices.WorkspaceConnectionAccessKeyArgs>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -122880,23 +122872,22 @@ export namespace machinelearningservices {
          * Category of the connection
          */
         category?: pulumi.Input<string | enums.machinelearningservices.ConnectionCategory>;
+        /**
+         * Account key object for workspace connection credential.
+         */
         credentials?: pulumi.Input<inputs.machinelearningservices.WorkspaceConnectionAccountKeyArgs>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -123107,23 +123098,23 @@ export namespace machinelearningservices {
     /**
      * This connection type covers the generic ApiKey auth connection categories, for examples:
      * AzureOpenAI:
-     *     Category:= AzureOpenAI
-     *     AuthType:= ApiKey (as type discriminator)
-     *     Credentials:= {ApiKey} as Microsoft.MachineLearning.AccountRP.Contracts.WorkspaceConnection.ApiKey
-     *     Target:= {ApiBase}
-     *             
+     * Category:= AzureOpenAI
+     * AuthType:= ApiKey (as type discriminator)
+     * Credentials:= {ApiKey} as Microsoft.MachineLearning.AccountRP.Contracts.WorkspaceConnection.ApiKey
+     * Target:= {ApiBase}
+     *
      * CognitiveService:
-     *     Category:= CognitiveService
-     *     AuthType:= ApiKey (as type discriminator)
-     *     Credentials:= {SubscriptionKey} as Microsoft.MachineLearning.AccountRP.Contracts.WorkspaceConnection.ApiKey
-     *     Target:= ServiceRegion={serviceRegion}
-     *             
+     * Category:= CognitiveService
+     * AuthType:= ApiKey (as type discriminator)
+     * Credentials:= {SubscriptionKey} as Microsoft.MachineLearning.AccountRP.Contracts.WorkspaceConnection.ApiKey
+     * Target:= ServiceRegion={serviceRegion}
+     *
      * CognitiveSearch:
-     *     Category:= CognitiveSearch
-     *     AuthType:= ApiKey (as type discriminator)
-     *     Credentials:= {Key} as Microsoft.MachineLearning.AccountRP.Contracts.WorkspaceConnection.ApiKey
-     *     Target:= {Endpoint}
-     *             
+     * Category:= CognitiveSearch
+     * AuthType:= ApiKey (as type discriminator)
+     * Credentials:= {Key} as Microsoft.MachineLearning.AccountRP.Contracts.WorkspaceConnection.ApiKey
+     * Target:= {Endpoint}
+     *
      * Use Metadata property bag for ApiType, ApiVersion, Kind and other metadata fields
      */
     export interface ApiKeyAuthWorkspaceConnectionPropertiesArgs {
@@ -123140,22 +123131,18 @@ export namespace machinelearningservices {
          * Api key object for workspace connection credential.
          */
         credentials?: pulumi.Input<inputs.machinelearningservices.WorkspaceConnectionApiKeyArgs>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -123646,7 +123633,7 @@ export namespace machinelearningservices {
     /**
      * Batch inference settings per deployment.
      */
-    export interface BatchDeploymentArgs {
+    export interface BatchDeploymentPropertiesArgs {
         /**
          * Code configuration for the endpoint deployment.
          */
@@ -123680,7 +123667,9 @@ export namespace machinelearningservices {
          */
         errorThreshold?: pulumi.Input<number>;
         /**
-         * Logging level for batch inference operation.
+         * Log verbosity for batch inferencing.
+         * Increasing verbosity order for logging is : Warning, Info and Debug.
+         * The default value is Info.
          */
         loggingLevel?: pulumi.Input<string | enums.machinelearningservices.BatchLoggingLevel>;
         /**
@@ -123698,7 +123687,7 @@ export namespace machinelearningservices {
          */
         model?: pulumi.Input<inputs.machinelearningservices.DataPathAssetReferenceArgs | inputs.machinelearningservices.IdAssetReferenceArgs | inputs.machinelearningservices.OutputPathAssetReferenceArgs>;
         /**
-         * Indicates how the output will be organized.
+         * Enum to determine how batch inferencing will handle output
          */
         outputAction?: pulumi.Input<string | enums.machinelearningservices.BatchOutputAction>;
         /**
@@ -123721,9 +123710,9 @@ export namespace machinelearningservices {
         retrySettings?: pulumi.Input<inputs.machinelearningservices.BatchRetrySettingsArgs>;
     }
     /**
-     * batchDeploymentArgsProvideDefaults sets the appropriate defaults for BatchDeploymentArgs
+     * batchDeploymentPropertiesArgsProvideDefaults sets the appropriate defaults for BatchDeploymentPropertiesArgs
      */
-    export function batchDeploymentArgsProvideDefaults(val: BatchDeploymentArgs): BatchDeploymentArgs {
+    export function batchDeploymentPropertiesArgsProvideDefaults(val: BatchDeploymentPropertiesArgs): BatchDeploymentPropertiesArgs {
         return {
             ...val,
             errorThreshold: (val.errorThreshold) ?? -1,
@@ -123738,9 +123727,20 @@ export namespace machinelearningservices {
     }
 
     /**
+     * Batch endpoint default values
+     */
+    export interface BatchEndpointDefaultsArgs {
+        /**
+         * Name of the deployment that will be default for the endpoint.
+         * This deployment will end up getting 100% traffic when the endpoint scoring URL is invoked.
+         */
+        deploymentName?: pulumi.Input<string>;
+    }
+
+    /**
      * Batch endpoint configuration.
      */
-    export interface BatchEndpointArgs {
+    export interface BatchEndpointPropertiesArgs {
         /**
          * [Required] The authentication method for invoking the endpoint (data plane operation). Use 'Key' for key-based authentication. Use 'AMLToken' for Azure Machine Learning token-based authentication. Use 'AADToken' for Microsoft Entra token-based authentication.
          */
@@ -123762,17 +123762,6 @@ export namespace machinelearningservices {
          * Property dictionary. Properties can be added, but not removed or altered.
          */
         properties?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
-    }
-
-    /**
-     * Batch endpoint default values
-     */
-    export interface BatchEndpointDefaultsArgs {
-        /**
-         * Name of the deployment that will be default for the endpoint.
-         * This deployment will end up getting 100% traffic when the endpoint scoring URL is invoked.
-         */
-        deploymentName?: pulumi.Input<string>;
     }
 
     /**
@@ -123837,9 +123826,6 @@ export namespace machinelearningservices {
         samplingAlgorithmType: pulumi.Input<"Bayesian">;
     }
 
-    /**
-     * Describes the bind options for the container
-     */
     export interface BindOptionsArgs {
         /**
          * Indicate whether to create host path.
@@ -123880,7 +123866,11 @@ export namespace machinelearningservices {
         };
     }
 
-    export interface CapabilityHostArgs {
+    export interface CapabilityHostPropertiesArgs {
+        /**
+         * List of Aca Environment connections.
+         */
+        acaEnvironmentConnections?: pulumi.Input<pulumi.Input<string>[]>;
         /**
          * List of AI services connections.
          */
@@ -123919,9 +123909,9 @@ export namespace machinelearningservices {
         vectorStoreConnections?: pulumi.Input<pulumi.Input<string>[]>;
     }
     /**
-     * capabilityHostArgsProvideDefaults sets the appropriate defaults for CapabilityHostArgs
+     * capabilityHostPropertiesArgsProvideDefaults sets the appropriate defaults for CapabilityHostPropertiesArgs
      */
-    export function capabilityHostArgsProvideDefaults(val: CapabilityHostArgs): CapabilityHostArgs {
+    export function capabilityHostPropertiesArgsProvideDefaults(val: CapabilityHostPropertiesArgs): CapabilityHostPropertiesArgs {
         return {
             ...val,
             capabilityHostKind: (val.capabilityHostKind) ?? "Agents",
@@ -124054,7 +124044,7 @@ export namespace machinelearningservices {
          */
         limitSettings?: pulumi.Input<inputs.machinelearningservices.TableVerticalLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
@@ -124067,7 +124057,7 @@ export namespace machinelearningservices {
          */
         positiveLabel?: pulumi.Input<string>;
         /**
-         * Primary metric for the task.
+         * Primary metrics for classification tasks.
          */
         primaryMetric?: pulumi.Input<string | enums.machinelearningservices.ClassificationPrimaryMetrics>;
         /**
@@ -124205,7 +124195,7 @@ export namespace machinelearningservices {
     /**
      * Container for code asset versions.
      */
-    export interface CodeContainerArgs {
+    export interface CodeContainerPropertiesArgs {
         /**
          * The asset description text.
          */
@@ -124224,9 +124214,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * codeContainerArgsProvideDefaults sets the appropriate defaults for CodeContainerArgs
+     * codeContainerPropertiesArgsProvideDefaults sets the appropriate defaults for CodeContainerPropertiesArgs
      */
-    export function codeContainerArgsProvideDefaults(val: CodeContainerArgs): CodeContainerArgs {
+    export function codeContainerPropertiesArgsProvideDefaults(val: CodeContainerPropertiesArgs): CodeContainerPropertiesArgs {
         return {
             ...val,
             isArchived: (val.isArchived) ?? false,
@@ -124236,7 +124226,7 @@ export namespace machinelearningservices {
     /**
      * Code asset version details.
      */
-    export interface CodeVersionArgs {
+    export interface CodeVersionPropertiesArgs {
         /**
          * Uri where code is located
          */
@@ -124263,9 +124253,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * codeVersionArgsProvideDefaults sets the appropriate defaults for CodeVersionArgs
+     * codeVersionPropertiesArgsProvideDefaults sets the appropriate defaults for CodeVersionPropertiesArgs
      */
-    export function codeVersionArgsProvideDefaults(val: CodeVersionArgs): CodeVersionArgs {
+    export function codeVersionPropertiesArgsProvideDefaults(val: CodeVersionPropertiesArgs): CodeVersionPropertiesArgs {
         return {
             ...val,
             isAnonymous: (val.isAnonymous) ?? false,
@@ -124453,7 +124443,7 @@ export namespace machinelearningservices {
      * Component container definition.
      * <see href="https://docs.microsoft.com/en-us/azure/machine-learning/reference-yaml-component-command" />
      */
-    export interface ComponentContainerArgs {
+    export interface ComponentContainerPropertiesArgs {
         /**
          * The asset description text.
          */
@@ -124472,9 +124462,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * componentContainerArgsProvideDefaults sets the appropriate defaults for ComponentContainerArgs
+     * componentContainerPropertiesArgsProvideDefaults sets the appropriate defaults for ComponentContainerPropertiesArgs
      */
-    export function componentContainerArgsProvideDefaults(val: ComponentContainerArgs): ComponentContainerArgs {
+    export function componentContainerPropertiesArgsProvideDefaults(val: ComponentContainerPropertiesArgs): ComponentContainerPropertiesArgs {
         return {
             ...val,
             isArchived: (val.isArchived) ?? false,
@@ -124484,7 +124474,7 @@ export namespace machinelearningservices {
     /**
      * Definition of a component version: defines resources that span component types.
      */
-    export interface ComponentVersionArgs {
+    export interface ComponentVersionPropertiesArgs {
         /**
          * Defines Component definition details.
          * <see href="https://docs.microsoft.com/en-us/azure/machine-learning/reference-yaml-component-command" />
@@ -124512,9 +124502,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * componentVersionArgsProvideDefaults sets the appropriate defaults for ComponentVersionArgs
+     * componentVersionPropertiesArgsProvideDefaults sets the appropriate defaults for ComponentVersionPropertiesArgs
      */
-    export function componentVersionArgsProvideDefaults(val: ComponentVersionArgs): ComponentVersionArgs {
+    export function componentVersionPropertiesArgsProvideDefaults(val: ComponentVersionPropertiesArgs): ComponentVersionPropertiesArgs {
         return {
             ...val,
             isAnonymous: (val.isAnonymous) ?? false,
@@ -124583,6 +124573,14 @@ export namespace machinelearningservices {
          */
         enableNodePublicIp?: pulumi.Input<boolean>;
         /**
+         * Enable SSO (single sign on). Possible values are: true, false.
+         */
+        enableSSO?: pulumi.Input<boolean>;
+        /**
+         * Stops compute instance after user defined period of inactivity. Time is defined in ISO8601 format. Minimum is 15 min, maximum is 3 days.
+         */
+        idleTimeBeforeShutdown?: pulumi.Input<string>;
+        /**
          * Settings for a personal compute instance.
          */
         personalComputeInstanceSettings?: pulumi.Input<inputs.machinelearningservices.PersonalComputeInstanceSettingsArgs>;
@@ -124615,6 +124613,7 @@ export namespace machinelearningservices {
             ...val,
             applicationSharingPolicy: (val.applicationSharingPolicy) ?? "Shared",
             computeInstanceAuthorizationType: (val.computeInstanceAuthorizationType) ?? "personal",
+            enableSSO: (val.enableSSO) ?? true,
             sshSettings: (val.sshSettings ? pulumi.output(val.sshSettings).apply(inputs.machinelearningservices.computeInstanceSshSettingsArgsProvideDefaults) : undefined),
         };
     }
@@ -124661,9 +124660,6 @@ export namespace machinelearningservices {
         weekDays?: pulumi.Input<pulumi.Input<string | enums.machinelearningservices.ComputeWeekDay>[]>;
     }
 
-    /**
-     * Compute runtime config for feature store type workspace.
-     */
     export interface ComputeRuntimeDtoArgs {
         sparkRuntimeVersion?: pulumi.Input<string>;
     }
@@ -124783,9 +124779,6 @@ export namespace machinelearningservices {
     }
 
     export interface CosmosDbSettingsArgs {
-        /**
-         * The throughput of the collections in cosmosdb database
-         */
         collectionsThroughput?: pulumi.Input<number>;
     }
 
@@ -124910,22 +124903,18 @@ export namespace machinelearningservices {
          * Custom Keys credential object
          */
         credentials?: pulumi.Input<inputs.machinelearningservices.CustomKeysArgs>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     export interface CustomMetricThresholdArgs {
@@ -124950,7 +124939,7 @@ export namespace machinelearningservices {
          */
         jobInputType: pulumi.Input<"custom_model">;
         /**
-         * Input Asset Delivery Mode.
+         * Enum to determine the input data delivery mode.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.InputDeliveryMode>;
         /**
@@ -124970,6 +124959,10 @@ export namespace machinelearningservices {
 
     export interface CustomModelJobOutputArgs {
         /**
+         * Output Asset Name.
+         */
+        assetName?: pulumi.Input<string>;
+        /**
          * Description for the output.
          */
         description?: pulumi.Input<string>;
@@ -124979,7 +124972,7 @@ export namespace machinelearningservices {
          */
         jobOutputType: pulumi.Input<"custom_model">;
         /**
-         * Output Asset Delivery Mode.
+         * Output data delivery mode enums.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.OutputDeliveryMode>;
         /**
@@ -125077,6 +125070,10 @@ export namespace machinelearningservices {
          */
         image?: pulumi.Input<inputs.machinelearningservices.ImageArgs>;
         /**
+         * Describes the jupyter kernel settings for the image if its a custom environment
+         */
+        kernel?: pulumi.Input<inputs.machinelearningservices.JupyterKernelConfigArgs>;
+        /**
          * Name of the Custom Service
          */
         name?: pulumi.Input<string>;
@@ -125150,7 +125147,7 @@ export namespace machinelearningservices {
     /**
      * Container for data asset versions.
      */
-    export interface DataContainerArgs {
+    export interface DataContainerPropertiesArgs {
         /**
          * [Required] Specifies the type of data.
          */
@@ -125173,9 +125170,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * dataContainerArgsProvideDefaults sets the appropriate defaults for DataContainerArgs
+     * dataContainerPropertiesArgsProvideDefaults sets the appropriate defaults for DataContainerPropertiesArgs
      */
-    export function dataContainerArgsProvideDefaults(val: DataContainerArgs): DataContainerArgs {
+    export function dataContainerPropertiesArgsProvideDefaults(val: DataContainerPropertiesArgs): DataContainerPropertiesArgs {
         return {
             ...val,
             isArchived: (val.isArchived) ?? false,
@@ -125496,6 +125493,20 @@ export namespace machinelearningservices {
         fineGrainTimestamp?: pulumi.Input<string>;
     }
 
+    /**
+     * Dataset reference object.
+     */
+    export interface DatasetReferenceArgs {
+        /**
+         * The fully qualified ARM id of the dataset reference.
+         */
+        id?: pulumi.Input<string>;
+        /**
+         * The name of the dataset reference.
+         */
+        name?: pulumi.Input<string>;
+    }
+
     export interface DefaultScaleSettingsArgs {
         /**
          *
@@ -125528,9 +125539,6 @@ export namespace machinelearningservices {
         };
     }
 
-    /**
-     * Docker container configuration
-     */
     export interface DockerArgs {
         /**
          * Indicate whether container shall run in privileged or non-privileged mode.
@@ -125591,39 +125599,36 @@ export namespace machinelearningservices {
         operatingSystemType?: pulumi.Input<string | enums.machinelearningservices.OperatingSystemType>;
     }
 
-    export interface EncryptionKeyVaultPropertiesArgs {
-        /**
-         * For future use - The client id of the identity which will be used to access key vault.
-         */
-        identityClientId?: pulumi.Input<string>;
-        /**
-         * Key vault uri to access the encryption key.
-         */
-        keyIdentifier: pulumi.Input<string>;
-        /**
-         * The ArmId of the keyVault where the customer owned encryption key is present.
-         */
-        keyVaultArmId: pulumi.Input<string>;
-    }
-
     export interface EncryptionPropertyArgs {
         /**
-         * The identity that will be used to access the key vault for encryption at rest.
+         * The byok cosmosdb account that customer brings to store customer's data
+         * with encryption
+         */
+        cosmosDbResourceId?: pulumi.Input<string>;
+        /**
+         * Identity to be used with the keyVault
          */
         identity?: pulumi.Input<inputs.machinelearningservices.IdentityForCmkArgs>;
         /**
-         * Customer Key vault properties.
+         * KeyVault details to do the encryption
          */
-        keyVaultProperties: pulumi.Input<inputs.machinelearningservices.EncryptionKeyVaultPropertiesArgs>;
+        keyVaultProperties: pulumi.Input<inputs.machinelearningservices.KeyVaultPropertiesArgs>;
+        /**
+         * The byok search account that customer brings to store customer's data
+         * with encryption
+         */
+        searchAccountResourceId?: pulumi.Input<string>;
         /**
          * Indicates whether or not the encryption is enabled for the workspace.
          */
         status: pulumi.Input<string | enums.machinelearningservices.EncryptionStatus>;
+        /**
+         * The byok storage account that customer brings to store customer's data
+         * with encryption
+         */
+        storageAccountResourceId?: pulumi.Input<string>;
     }
 
-    /**
-     * Describes the endpoint configuration for the container
-     */
     export interface EndpointArgs {
         /**
          * Host IP over which the application is exposed from the container
@@ -125705,7 +125710,7 @@ export namespace machinelearningservices {
     /**
      * Container for environment specification versions.
      */
-    export interface EnvironmentContainerArgs {
+    export interface EnvironmentContainerPropertiesArgs {
         /**
          * The asset description text.
          */
@@ -125724,9 +125729,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * environmentContainerArgsProvideDefaults sets the appropriate defaults for EnvironmentContainerArgs
+     * environmentContainerPropertiesArgsProvideDefaults sets the appropriate defaults for EnvironmentContainerPropertiesArgs
      */
-    export function environmentContainerArgsProvideDefaults(val: EnvironmentContainerArgs): EnvironmentContainerArgs {
+    export function environmentContainerPropertiesArgsProvideDefaults(val: EnvironmentContainerPropertiesArgs): EnvironmentContainerPropertiesArgs {
         return {
             ...val,
             isArchived: (val.isArchived) ?? false,
@@ -125769,9 +125774,6 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
 
-    /**
-     * Environment Variables for the container
-     */
     export interface EnvironmentVariableArgs {
         /**
          * Type of the Environment Variable. Possible values are: local - For local variable
@@ -125795,9 +125797,9 @@ export namespace machinelearningservices {
     /**
      * Environment version details.
      */
-    export interface EnvironmentVersionArgs {
+    export interface EnvironmentVersionPropertiesArgs {
         /**
-         * Defines if image needs to be rebuilt based on base image changes.
+         * AutoRebuild setting for the derived image
          */
         autoRebuild?: pulumi.Input<string | enums.machinelearningservices.AutoRebuildSetting>;
         /**
@@ -125831,7 +125833,7 @@ export namespace machinelearningservices {
          */
         isArchived?: pulumi.Input<boolean>;
         /**
-         * The OS type of the environment.
+         * The type of operating system.
          */
         osType?: pulumi.Input<string | enums.machinelearningservices.OperatingSystemType>;
         /**
@@ -125848,9 +125850,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * environmentVersionArgsProvideDefaults sets the appropriate defaults for EnvironmentVersionArgs
+     * environmentVersionPropertiesArgsProvideDefaults sets the appropriate defaults for EnvironmentVersionPropertiesArgs
      */
-    export function environmentVersionArgsProvideDefaults(val: EnvironmentVersionArgs): EnvironmentVersionArgs {
+    export function environmentVersionPropertiesArgsProvideDefaults(val: EnvironmentVersionPropertiesArgs): EnvironmentVersionPropertiesArgs {
         return {
             ...val,
             autoRebuild: (val.autoRebuild) ?? "Disabled",
@@ -125937,13 +125939,7 @@ export namespace machinelearningservices {
         };
     }
 
-    /**
-     * Settings for feature store type workspace.
-     */
     export interface FeatureStoreSettingsArgs {
-        /**
-         * Compute runtime config for feature store type workspace.
-         */
         computeRuntime?: pulumi.Input<inputs.machinelearningservices.ComputeRuntimeDtoArgs>;
         offlineStoreConnectionName?: pulumi.Input<string>;
         onlineStoreConnectionName?: pulumi.Input<string>;
@@ -125964,7 +125960,7 @@ export namespace machinelearningservices {
     /**
      * DTO object representing feature set
      */
-    export interface FeaturesetContainerArgs {
+    export interface FeaturesetContainerPropertiesArgs {
         /**
          * The asset description text.
          */
@@ -125983,9 +125979,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * featuresetContainerArgsProvideDefaults sets the appropriate defaults for FeaturesetContainerArgs
+     * featuresetContainerPropertiesArgsProvideDefaults sets the appropriate defaults for FeaturesetContainerPropertiesArgs
      */
-    export function featuresetContainerArgsProvideDefaults(val: FeaturesetContainerArgs): FeaturesetContainerArgs {
+    export function featuresetContainerPropertiesArgsProvideDefaults(val: FeaturesetContainerPropertiesArgs): FeaturesetContainerPropertiesArgs {
         return {
             ...val,
             isArchived: (val.isArchived) ?? false,
@@ -126005,7 +126001,7 @@ export namespace machinelearningservices {
     /**
      * DTO object representing feature set version
      */
-    export interface FeaturesetVersionArgs {
+    export interface FeaturesetVersionPropertiesArgs {
         /**
          * The asset description text.
          */
@@ -126044,9 +126040,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * featuresetVersionArgsProvideDefaults sets the appropriate defaults for FeaturesetVersionArgs
+     * featuresetVersionPropertiesArgsProvideDefaults sets the appropriate defaults for FeaturesetVersionPropertiesArgs
      */
-    export function featuresetVersionArgsProvideDefaults(val: FeaturesetVersionArgs): FeaturesetVersionArgs {
+    export function featuresetVersionPropertiesArgsProvideDefaults(val: FeaturesetVersionPropertiesArgs): FeaturesetVersionPropertiesArgs {
         return {
             ...val,
             isAnonymous: (val.isAnonymous) ?? false,
@@ -126058,7 +126054,7 @@ export namespace machinelearningservices {
     /**
      * DTO object representing feature entity
      */
-    export interface FeaturestoreEntityContainerArgs {
+    export interface FeaturestoreEntityContainerPropertiesArgs {
         /**
          * The asset description text.
          */
@@ -126077,9 +126073,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * featurestoreEntityContainerArgsProvideDefaults sets the appropriate defaults for FeaturestoreEntityContainerArgs
+     * featurestoreEntityContainerPropertiesArgsProvideDefaults sets the appropriate defaults for FeaturestoreEntityContainerPropertiesArgs
      */
-    export function featurestoreEntityContainerArgsProvideDefaults(val: FeaturestoreEntityContainerArgs): FeaturestoreEntityContainerArgs {
+    export function featurestoreEntityContainerPropertiesArgsProvideDefaults(val: FeaturestoreEntityContainerPropertiesArgs): FeaturestoreEntityContainerPropertiesArgs {
         return {
             ...val,
             isArchived: (val.isArchived) ?? false,
@@ -126089,7 +126085,7 @@ export namespace machinelearningservices {
     /**
      * DTO object representing feature entity version
      */
-    export interface FeaturestoreEntityVersionArgs {
+    export interface FeaturestoreEntityVersionPropertiesArgs {
         /**
          * The asset description text.
          */
@@ -126120,9 +126116,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * featurestoreEntityVersionArgsProvideDefaults sets the appropriate defaults for FeaturestoreEntityVersionArgs
+     * featurestoreEntityVersionPropertiesArgsProvideDefaults sets the appropriate defaults for FeaturestoreEntityVersionPropertiesArgs
      */
-    export function featurestoreEntityVersionArgsProvideDefaults(val: FeaturestoreEntityVersionArgs): FeaturestoreEntityVersionArgs {
+    export function featurestoreEntityVersionPropertiesArgsProvideDefaults(val: FeaturestoreEntityVersionPropertiesArgs): FeaturestoreEntityVersionPropertiesArgs {
         return {
             ...val,
             isAnonymous: (val.isAnonymous) ?? false,
@@ -126185,7 +126181,7 @@ export namespace machinelearningservices {
          */
         limitSettings?: pulumi.Input<inputs.machinelearningservices.TableVerticalLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
@@ -126194,7 +126190,7 @@ export namespace machinelearningservices {
          */
         nCrossValidations?: pulumi.Input<inputs.machinelearningservices.AutoNCrossValidationsArgs | inputs.machinelearningservices.CustomNCrossValidationsArgs>;
         /**
-         * Primary metric for forecasting task.
+         * Primary metrics for Forecasting task.
          */
         primaryMetric?: pulumi.Input<string | enums.machinelearningservices.ForecastingPrimaryMetrics>;
         /**
@@ -126274,7 +126270,7 @@ export namespace machinelearningservices {
          */
         cvStepSize?: pulumi.Input<number>;
         /**
-         * Flag for generating lags for the numeric features with 'auto' or null.
+         * Flag for generating lags for the numeric features.
          */
         featureLags?: pulumi.Input<string | enums.machinelearningservices.FeatureLags>;
         /**
@@ -126295,8 +126291,7 @@ export namespace machinelearningservices {
          */
         shortSeriesHandlingConfig?: pulumi.Input<string | enums.machinelearningservices.ShortSeriesHandlingConfiguration>;
         /**
-         * The function to be used to aggregate the time series target column to conform to a user specified frequency.
-         * If the TargetAggregateFunction is set i.e. not 'None', but the freq parameter is not set, the error is raised. The possible target aggregation functions are: "sum", "max", "min" and "mean".
+         * Target aggregate function.
          */
         targetAggregateFunction?: pulumi.Input<string | enums.machinelearningservices.TargetAggregationFunction>;
         /**
@@ -126549,27 +126544,28 @@ export namespace machinelearningservices {
     }
 
     /**
-     * Identity that will be used to access key vault for encryption at rest
+     * Identity object used for encryption.
      */
     export interface IdentityForCmkArgs {
         /**
-         * The ArmId of the user assigned identity that will be used to access the customer managed key vault
+         * UserAssignedIdentity to be used to fetch the encryption key from keyVault
          */
         userAssignedIdentity?: pulumi.Input<string>;
     }
 
-    /**
-     * Describes the Image Specifications
-     */
     export interface ImageArgs {
         /**
-         * Image reference
+         * Image reference URL if type is docker. Environment name if type is azureml
          */
         reference?: pulumi.Input<string>;
         /**
-         * Type of the image. Possible values are: docker - For docker images. azureml - For AzureML images
+         * Type of the image. Possible values are: docker - For docker images. azureml - For AzureML Environment images (custom and curated)
          */
         type?: pulumi.Input<string | enums.machinelearningservices.ImageType>;
+        /**
+         * Version of image being used. If latest then skip this field
+         */
+        version?: pulumi.Input<string>;
     }
     /**
      * imageArgsProvideDefaults sets the appropriate defaults for ImageArgs
@@ -126591,7 +126587,7 @@ export namespace machinelearningservices {
          */
         limitSettings: pulumi.Input<inputs.machinelearningservices.ImageLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
@@ -126599,7 +126595,7 @@ export namespace machinelearningservices {
          */
         modelSettings?: pulumi.Input<inputs.machinelearningservices.ImageModelSettingsClassificationArgs>;
         /**
-         * Primary metric to optimize for this task.
+         * Primary metrics for classification tasks.
          */
         primaryMetric?: pulumi.Input<string | enums.machinelearningservices.ClassificationPrimaryMetrics>;
         /**
@@ -126660,7 +126656,7 @@ export namespace machinelearningservices {
          */
         limitSettings: pulumi.Input<inputs.machinelearningservices.ImageLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
@@ -126668,7 +126664,7 @@ export namespace machinelearningservices {
          */
         modelSettings?: pulumi.Input<inputs.machinelearningservices.ImageModelSettingsClassificationArgs>;
         /**
-         * Primary metric to optimize for this task.
+         * Primary metrics for classification multilabel tasks.
          */
         primaryMetric?: pulumi.Input<string | enums.machinelearningservices.ClassificationMultilabelPrimaryMetrics>;
         /**
@@ -126729,7 +126725,7 @@ export namespace machinelearningservices {
          */
         limitSettings: pulumi.Input<inputs.machinelearningservices.ImageLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
@@ -126737,7 +126733,7 @@ export namespace machinelearningservices {
          */
         modelSettings?: pulumi.Input<inputs.machinelearningservices.ImageModelSettingsObjectDetectionArgs>;
         /**
-         * Primary metric to optimize for this task.
+         * Primary metrics for InstanceSegmentation tasks.
          */
         primaryMetric?: pulumi.Input<string | enums.machinelearningservices.InstanceSegmentationPrimaryMetrics>;
         /**
@@ -127262,7 +127258,7 @@ export namespace machinelearningservices {
          */
         learningRate?: pulumi.Input<number>;
         /**
-         * Type of learning rate scheduler. Must be 'warmup_cosine' or 'step'.
+         * Learning rate scheduler enum.
          */
         learningRateScheduler?: pulumi.Input<string | enums.machinelearningservices.LearningRateScheduler>;
         /**
@@ -127288,7 +127284,7 @@ export namespace machinelearningservices {
          */
         numberOfWorkers?: pulumi.Input<number>;
         /**
-         * Type of optimizer.
+         * Stochastic optimizer for image models.
          */
         optimizer?: pulumi.Input<string | enums.machinelearningservices.StochasticOptimizer>;
         /**
@@ -127451,7 +127447,7 @@ export namespace machinelearningservices {
          */
         learningRate?: pulumi.Input<number>;
         /**
-         * Type of learning rate scheduler. Must be 'warmup_cosine' or 'step'.
+         * Learning rate scheduler enum.
          */
         learningRateScheduler?: pulumi.Input<string | enums.machinelearningservices.LearningRateScheduler>;
         /**
@@ -127473,9 +127469,7 @@ export namespace machinelearningservices {
          */
         modelName?: pulumi.Input<string>;
         /**
-         * Model size. Must be 'small', 'medium', 'large', or 'xlarge'.
-         * Note: training run may get into CUDA OOM if the model size is too big.
-         * Note: This settings is only supported for the 'yolov5' algorithm.
+         * Image model size.
          */
         modelSize?: pulumi.Input<string | enums.machinelearningservices.ModelSize>;
         /**
@@ -127505,7 +127499,7 @@ export namespace machinelearningservices {
          */
         numberOfWorkers?: pulumi.Input<number>;
         /**
-         * Type of optimizer.
+         * Stochastic optimizer for image models.
          */
         optimizer?: pulumi.Input<string | enums.machinelearningservices.StochasticOptimizer>;
         /**
@@ -127550,7 +127544,7 @@ export namespace machinelearningservices {
          */
         validationIouThreshold?: pulumi.Input<number>;
         /**
-         * Metric computation method to use for validation metrics.
+         * Metric computation method to use for validation metrics in image tasks.
          */
         validationMetricType?: pulumi.Input<string | enums.machinelearningservices.ValidationMetricType>;
         /**
@@ -127590,7 +127584,7 @@ export namespace machinelearningservices {
          */
         limitSettings: pulumi.Input<inputs.machinelearningservices.ImageLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
@@ -127598,7 +127592,7 @@ export namespace machinelearningservices {
          */
         modelSettings?: pulumi.Input<inputs.machinelearningservices.ImageModelSettingsObjectDetectionArgs>;
         /**
-         * Primary metric to optimize for this task.
+         * Primary metrics for Image ObjectDetection task.
          */
         primaryMetric?: pulumi.Input<string | enums.machinelearningservices.ObjectDetectionPrimaryMetrics>;
         /**
@@ -127708,7 +127702,7 @@ export namespace machinelearningservices {
     /**
      * InferenceEndpoint configuration
      */
-    export interface InferenceEndpointArgs {
+    export interface InferenceEndpointPropertiesArgs {
         /**
          * [Required] Authentication mode for the endpoint.
          */
@@ -127731,9 +127725,9 @@ export namespace machinelearningservices {
         requestConfiguration?: pulumi.Input<inputs.machinelearningservices.RequestConfigurationArgs>;
     }
     /**
-     * inferenceEndpointArgsProvideDefaults sets the appropriate defaults for InferenceEndpointArgs
+     * inferenceEndpointPropertiesArgsProvideDefaults sets the appropriate defaults for InferenceEndpointPropertiesArgs
      */
-    export function inferenceEndpointArgsProvideDefaults(val: InferenceEndpointArgs): InferenceEndpointArgs {
+    export function inferenceEndpointPropertiesArgsProvideDefaults(val: InferenceEndpointPropertiesArgs): InferenceEndpointPropertiesArgs {
         return {
             ...val,
             requestConfiguration: (val.requestConfiguration ? pulumi.output(val.requestConfiguration).apply(inputs.machinelearningservices.requestConfigurationArgsProvideDefaults) : undefined),
@@ -127743,7 +127737,7 @@ export namespace machinelearningservices {
     /**
      * Inference group configuration
      */
-    export interface InferenceGroupArgs {
+    export interface InferenceGroupPropertiesArgs {
         /**
          * Description of the resource.
          */
@@ -127770,9 +127764,9 @@ export namespace machinelearningservices {
         scaleUnitSize?: pulumi.Input<number>;
     }
     /**
-     * inferenceGroupArgsProvideDefaults sets the appropriate defaults for InferenceGroupArgs
+     * inferenceGroupPropertiesArgsProvideDefaults sets the appropriate defaults for InferenceGroupPropertiesArgs
      */
-    export function inferenceGroupArgsProvideDefaults(val: InferenceGroupArgs): InferenceGroupArgs {
+    export function inferenceGroupPropertiesArgsProvideDefaults(val: InferenceGroupPropertiesArgs): InferenceGroupPropertiesArgs {
         return {
             ...val,
             environmentConfiguration: (val.environmentConfiguration ? pulumi.output(val.environmentConfiguration).apply(inputs.machinelearningservices.groupEnvironmentConfigurationArgsProvideDefaults) : undefined),
@@ -127782,7 +127776,7 @@ export namespace machinelearningservices {
     /**
      * Inference pool configuration
      */
-    export interface InferencePoolArgs {
+    export interface InferencePoolPropertiesArgs {
         /**
          * Description of the resource.
          */
@@ -127797,9 +127791,9 @@ export namespace machinelearningservices {
         scaleUnitConfiguration?: pulumi.Input<inputs.machinelearningservices.ScaleUnitConfigurationArgs>;
     }
     /**
-     * inferencePoolArgsProvideDefaults sets the appropriate defaults for InferencePoolArgs
+     * inferencePoolPropertiesArgsProvideDefaults sets the appropriate defaults for InferencePoolPropertiesArgs
      */
-    export function inferencePoolArgsProvideDefaults(val: InferencePoolArgs): InferencePoolArgs {
+    export function inferencePoolPropertiesArgsProvideDefaults(val: InferencePoolPropertiesArgs): InferencePoolPropertiesArgs {
         return {
             ...val,
             scaleUnitConfiguration: (val.scaleUnitConfiguration ? pulumi.output(val.scaleUnitConfiguration).apply(inputs.machinelearningservices.scaleUnitConfigurationArgsProvideDefaults) : undefined),
@@ -127840,6 +127834,10 @@ export namespace machinelearningservices {
          */
         dockerArgs?: pulumi.Input<string>;
         /**
+         * Extra arguments to pass to the Docker run command, as a collection. This would override any parameters that have already been set by the system, or in this section. This parameter is only supported for Azure ML compute types.
+         */
+        dockerArgsList?: pulumi.Input<pulumi.Input<string>[]>;
+        /**
          * Optional number of instances or nodes used by the compute target.
          */
         instanceCount?: pulumi.Input<number>;
@@ -127876,7 +127874,7 @@ export namespace machinelearningservices {
         /**
          * [Required] Defines Schedule action definition details.
          */
-        jobBaseProperties: pulumi.Input<inputs.machinelearningservices.AutoMLJobArgs | inputs.machinelearningservices.CommandJobArgs | inputs.machinelearningservices.PipelineJobArgs | inputs.machinelearningservices.SparkJobArgs | inputs.machinelearningservices.SweepJobArgs>;
+        jobDefinition: pulumi.Input<inputs.machinelearningservices.AutoMLJobArgs | inputs.machinelearningservices.CommandJobArgs | inputs.machinelearningservices.PipelineJobArgs | inputs.machinelearningservices.SparkJobArgs | inputs.machinelearningservices.SweepJobArgs>;
     }
 
     /**
@@ -127904,6 +127902,43 @@ export namespace machinelearningservices {
          * Additional properties to set on the endpoint.
          */
         properties?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    }
+
+    /**
+     * Jupyter kernel configuration.
+     */
+    export interface JupyterKernelConfigArgs {
+        /**
+         * Argument to the the runtime
+         */
+        argv?: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * Display name of the kernel
+         */
+        displayName?: pulumi.Input<string>;
+        /**
+         * Language of the kernel [Example value: python]
+         */
+        language?: pulumi.Input<string>;
+    }
+
+    /**
+     * Customer Key vault properties.
+     */
+    export interface KeyVaultPropertiesArgs {
+        /**
+         * Currently, we support only SystemAssigned MSI.
+         * We need this when we support UserAssignedIdentities
+         */
+        identityClientId?: pulumi.Input<string>;
+        /**
+         * KeyVault key identifier to encrypt the data
+         */
+        keyIdentifier: pulumi.Input<string>;
+        /**
+         * KeyVault Arm Id that contains the data encryption key
+         */
+        keyVaultArmId: pulumi.Input<string>;
     }
 
     /**
@@ -127971,7 +128006,7 @@ export namespace machinelearningservices {
          */
         description?: pulumi.Input<string>;
         /**
-         * If Enabled, allow egress public network access. If Disabled, this will create secure egress. Default: Enabled.
+         * Enum to determine whether PublicNetworkAccess is Enabled or Disabled for egress of a deployment.
          */
         egressPublicNetworkAccess?: pulumi.Input<string | enums.machinelearningservices.EgressPublicNetworkAccessType>;
         /**
@@ -128413,7 +128448,7 @@ export namespace machinelearningservices {
          */
         jobInputType: pulumi.Input<"mlflow_model">;
         /**
-         * Input Asset Delivery Mode.
+         * Enum to determine the input data delivery mode.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.InputDeliveryMode>;
         /**
@@ -128433,6 +128468,10 @@ export namespace machinelearningservices {
 
     export interface MLFlowModelJobOutputArgs {
         /**
+         * Output Asset Name.
+         */
+        assetName?: pulumi.Input<string>;
+        /**
          * Description for the output.
          */
         description?: pulumi.Input<string>;
@@ -128442,7 +128481,7 @@ export namespace machinelearningservices {
          */
         jobOutputType: pulumi.Input<"mlflow_model">;
         /**
-         * Output Asset Delivery Mode.
+         * Output data delivery mode enums.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.OutputDeliveryMode>;
         /**
@@ -128520,7 +128559,7 @@ export namespace machinelearningservices {
          */
         jobInputType: pulumi.Input<"mltable">;
         /**
-         * Input Asset Delivery Mode.
+         * Enum to determine the input data delivery mode.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.InputDeliveryMode>;
         /**
@@ -128540,6 +128579,10 @@ export namespace machinelearningservices {
 
     export interface MLTableJobOutputArgs {
         /**
+         * Output Asset Name.
+         */
+        assetName?: pulumi.Input<string>;
+        /**
          * Description for the output.
          */
         description?: pulumi.Input<string>;
@@ -128549,7 +128592,7 @@ export namespace machinelearningservices {
          */
         jobOutputType: pulumi.Input<"mltable">;
         /**
-         * Output Asset Delivery Mode.
+         * Output data delivery mode enums.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.OutputDeliveryMode>;
         /**
@@ -128616,22 +128659,18 @@ export namespace machinelearningservices {
          */
         category?: pulumi.Input<string | enums.machinelearningservices.ConnectionCategory>;
         credentials?: pulumi.Input<inputs.machinelearningservices.WorkspaceConnectionManagedIdentityArgs>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -128650,17 +128689,9 @@ export namespace machinelearningservices {
      */
     export interface ManagedNetworkSettingsArgs {
         /**
-         * A flag to indicate if monitoring needs to be enabled for the managed network firewall.
-         */
-        enableFirewallLog?: pulumi.Input<boolean>;
-        /**
          * A flag to indicate if monitoring needs to be enabled for the managed network.
          */
         enableNetworkMonitor?: pulumi.Input<boolean>;
-        /**
-         * Public IP address assigned to the Azure Firewall.
-         */
-        firewallPublicIpAddress?: pulumi.Input<string>;
         /**
          * Firewall Sku used for FQDN Rules
          */
@@ -128673,6 +128704,9 @@ export namespace machinelearningservices {
          * The Kind of the managed network. Users can switch from V1 to V2 for granular access controls, but cannot switch back to V1 once V2 is enabled.
          */
         managedNetworkKind?: pulumi.Input<string | enums.machinelearningservices.ManagedNetworkKind>;
+        /**
+         * Dictionary of <OutboundRule>
+         */
         outboundRules?: pulumi.Input<{[key: string]: pulumi.Input<inputs.machinelearningservices.FqdnOutboundRuleArgs | inputs.machinelearningservices.PrivateEndpointOutboundRuleArgs | inputs.machinelearningservices.ServiceTagOutboundRuleArgs>}>;
         /**
          * Status of the Provisioning for the managed network of a machine learning workspace.
@@ -128685,7 +128719,6 @@ export namespace machinelearningservices {
     export function managedNetworkSettingsArgsProvideDefaults(val: ManagedNetworkSettingsArgs): ManagedNetworkSettingsArgs {
         return {
             ...val,
-            enableFirewallLog: (val.enableFirewallLog) ?? false,
             enableNetworkMonitor: (val.enableNetworkMonitor) ?? false,
         };
     }
@@ -128711,7 +128744,7 @@ export namespace machinelearningservices {
          */
         description?: pulumi.Input<string>;
         /**
-         * If Enabled, allow egress public network access. If Disabled, this will create secure egress. Default: Enabled.
+         * Enum to determine whether PublicNetworkAccess is Enabled or Disabled for egress of a deployment.
          */
         egressPublicNetworkAccess?: pulumi.Input<string | enums.machinelearningservices.EgressPublicNetworkAccessType>;
         /**
@@ -128785,6 +128818,9 @@ export namespace machinelearningservices {
     }
 
     export interface ManagedOnlineEndpointDeploymentResourcePropertiesArgs {
+        /**
+         * Enum to determine endpoint compute type.
+         */
         endpointComputeType?: pulumi.Input<string | enums.machinelearningservices.EndpointComputeType>;
         /**
          * The failure reason if the creation failed.
@@ -128796,6 +128832,26 @@ export namespace machinelearningservices {
          * Expected value is 'managedOnlineEndpoint'.
          */
         type: pulumi.Input<"managedOnlineEndpoint">;
+    }
+
+    /**
+     * Details for managed resource group assigned identities.
+     */
+    export interface ManagedResourceGroupAssignedIdentitiesArgs {
+        /**
+         * Identity principal Id
+         */
+        principalId?: pulumi.Input<string>;
+    }
+
+    /**
+     * Managed resource group settings
+     */
+    export interface ManagedResourceGroupSettingsArgs {
+        /**
+         * List of assigned identities for the managed resource group
+         */
+        assignedIdentities?: pulumi.Input<pulumi.Input<inputs.machinelearningservices.ManagedResourceGroupAssignedIdentitiesArgs>[]>;
     }
 
     /**
@@ -128812,7 +128868,7 @@ export namespace machinelearningservices {
         userAssignedIdentities?: pulumi.Input<pulumi.Input<string>[]>;
     }
 
-    export interface MarketplaceSubscriptionArgs {
+    export interface MarketplaceSubscriptionPropertiesArgs {
         /**
          * [Required] Target Marketplace Model ID to create a Marketplace Subscription for.
          */
@@ -128891,7 +128947,7 @@ export namespace machinelearningservices {
         };
     }
 
-    export interface ModelContainerArgs {
+    export interface ModelContainerPropertiesArgs {
         /**
          * The asset description text.
          */
@@ -128910,9 +128966,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * modelContainerArgsProvideDefaults sets the appropriate defaults for ModelContainerArgs
+     * modelContainerPropertiesArgsProvideDefaults sets the appropriate defaults for ModelContainerPropertiesArgs
      */
-    export function modelContainerArgsProvideDefaults(val: ModelContainerArgs): ModelContainerArgs {
+    export function modelContainerPropertiesArgsProvideDefaults(val: ModelContainerPropertiesArgs): ModelContainerPropertiesArgs {
         return {
             ...val,
             isArchived: (val.isArchived) ?? false,
@@ -128929,7 +128985,11 @@ export namespace machinelearningservices {
     /**
      * Model asset version details.
      */
-    export interface ModelVersionArgs {
+    export interface ModelVersionPropertiesArgs {
+        /**
+         * Array of dataset references
+         */
+        datasets?: pulumi.Input<pulumi.Input<inputs.machinelearningservices.DatasetReferenceArgs>[]>;
         /**
          * The asset description text.
          */
@@ -128972,9 +129032,9 @@ export namespace machinelearningservices {
         tags?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     }
     /**
-     * modelVersionArgsProvideDefaults sets the appropriate defaults for ModelVersionArgs
+     * modelVersionPropertiesArgsProvideDefaults sets the appropriate defaults for ModelVersionPropertiesArgs
      */
-    export function modelVersionArgsProvideDefaults(val: ModelVersionArgs): ModelVersionArgs {
+    export function modelVersionPropertiesArgsProvideDefaults(val: ModelVersionPropertiesArgs): ModelVersionPropertiesArgs {
         return {
             ...val,
             isAnonymous: (val.isAnonymous) ?? false,
@@ -129124,22 +129184,18 @@ export namespace machinelearningservices {
          * Category of the connection
          */
         category?: pulumi.Input<string | enums.machinelearningservices.ConnectionCategory>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -129234,22 +129290,18 @@ export namespace machinelearningservices {
          * depending on each OAuth2 provider's implementation.
          */
         credentials?: pulumi.Input<inputs.machinelearningservices.WorkspaceConnectionOAuth2Args>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -129321,7 +129373,7 @@ export namespace machinelearningservices {
     /**
      * Online endpoint configuration
      */
-    export interface OnlineEndpointArgs {
+    export interface OnlineEndpointPropertiesArgs {
         /**
          * [Required] The authentication method for invoking the endpoint (data plane operation). Use 'Key' for key-based authentication. Use 'AMLToken' for Azure Machine Learning token-based authentication. Use 'AADToken' for Microsoft Entra token-based authentication.
          */
@@ -129349,7 +129401,7 @@ export namespace machinelearningservices {
          */
         properties?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
         /**
-         * Set to "Enabled" for endpoints that should allow public access when Private Link is enabled.
+         * Enum to determine whether PublicNetworkAccess is Enabled or Disabled.
          */
         publicNetworkAccess?: pulumi.Input<string | enums.machinelearningservices.PublicNetworkAccessType>;
         /**
@@ -129358,9 +129410,9 @@ export namespace machinelearningservices {
         traffic?: pulumi.Input<{[key: string]: pulumi.Input<number>}>;
     }
     /**
-     * onlineEndpointArgsProvideDefaults sets the appropriate defaults for OnlineEndpointArgs
+     * onlineEndpointPropertiesArgsProvideDefaults sets the appropriate defaults for OnlineEndpointPropertiesArgs
      */
-    export function onlineEndpointArgsProvideDefaults(val: OnlineEndpointArgs): OnlineEndpointArgs {
+    export function onlineEndpointPropertiesArgsProvideDefaults(val: OnlineEndpointPropertiesArgs): OnlineEndpointPropertiesArgs {
         return {
             ...val,
             publicNetworkAccess: (val.publicNetworkAccess) ?? "Enabled",
@@ -129454,22 +129506,18 @@ export namespace machinelearningservices {
          */
         category?: pulumi.Input<string | enums.machinelearningservices.ConnectionCategory>;
         credentials?: pulumi.Input<inputs.machinelearningservices.WorkspaceConnectionPersonalAccessTokenArgs>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -129605,6 +129653,9 @@ export namespace machinelearningservices {
      * Private Endpoint destination for a Private Endpoint Outbound Rule for the managed network of a machine learning workspace.
      */
     export interface PrivateEndpointDestinationArgs {
+        /**
+         * A type definition that refers the id to an Azure Resource Manager resource.
+         */
         serviceResourceId?: pulumi.Input<string>;
         sparkEnabled?: pulumi.Input<boolean>;
         /**
@@ -129653,17 +129704,17 @@ export namespace machinelearningservices {
      */
     export interface PrivateLinkServiceConnectionStateArgs {
         /**
-         * A message indicating if changes on the service provider require any updates on the consumer.
+         * Some RP chose "None". Other RPs use this for region expansion.
          */
         actionsRequired?: pulumi.Input<string>;
         /**
-         * The reason for approval/rejection of the connection.
+         * User-defined message that, per NRP doc, may be used for approval-related message.
          */
         description?: pulumi.Input<string>;
         /**
-         * Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service.
+         * Connection status of the service consumer with the service provider\r\nPossible state transitions\r\nPending -> Approved (Service provider approves the connection request)\r\nPending -> Rejected (Service provider rejects the connection request)\r\nPending -> Disconnected (Service provider deletes the connection)\r\nApproved -> Rejected (Service provider rejects the approved connection)\r\nApproved -> Disconnected (Service provider deletes the connection)\r\nRejected -> Pending (Service consumer re-initiates the connection request that was rejected)\r\nRejected -> Disconnected (Service provider deletes the connection)
          */
-        status?: pulumi.Input<string | enums.machinelearningservices.PrivateEndpointServiceConnectionStatus>;
+        status?: pulumi.Input<string | enums.machinelearningservices.EndpointServiceConnectionStatus>;
     }
 
     /**
@@ -129721,7 +129772,7 @@ export namespace machinelearningservices {
 
     export interface QueueSettingsArgs {
         /**
-         * Controls the compute job tier
+         * Enum to determine the job tier.
          */
         jobTier?: pulumi.Input<string | enums.machinelearningservices.JobTier>;
     }
@@ -129948,44 +129999,13 @@ export namespace machinelearningservices {
     }
 
     /**
-     * Details of the Registry
-     */
-    export interface RegistryArgs {
-        /**
-         * Discovery URL for the Registry
-         */
-        discoveryUrl?: pulumi.Input<string>;
-        /**
-         * IntellectualPropertyPublisher for the registry
-         */
-        intellectualPropertyPublisher?: pulumi.Input<string>;
-        /**
-         * ResourceId of the managed RG if the registry has system created resources
-         */
-        managedResourceGroup?: pulumi.Input<inputs.machinelearningservices.ArmResourceIdArgs>;
-        /**
-         * MLFlow Registry URI for the Registry
-         */
-        mlFlowRegistryUri?: pulumi.Input<string>;
-        /**
-         * Is the Registry accessible from the internet?
-         * Possible values: "Enabled" or "Disabled"
-         */
-        publicNetworkAccess?: pulumi.Input<string>;
-        /**
-         * Details of each region the registry is in
-         */
-        regionDetails?: pulumi.Input<pulumi.Input<inputs.machinelearningservices.RegistryRegionArmDetailsArgs>[]>;
-        /**
-         * Private endpoint connections info used for pending connections in private link portal
-         */
-        registryPrivateEndpointConnections?: pulumi.Input<pulumi.Input<inputs.machinelearningservices.RegistryPrivateEndpointConnectionArgs>[]>;
-    }
-
-    /**
      * Private endpoint connection definition.
      */
     export interface RegistryPrivateEndpointConnectionArgs {
+        /**
+         * The group ids
+         */
+        groupIds?: pulumi.Input<pulumi.Input<string>[]>;
         /**
          * This is the private endpoint connection name created on SRP
          * Full resource id: /subscriptions/{subId}/resourceGroups/{rgName}/providers/Microsoft.MachineLearningServices/{resourceType}/{resourceName}/registryPrivateEndpointConnections/{peConnectionName}
@@ -129995,20 +130015,6 @@ export namespace machinelearningservices {
          * Same as workspace location.
          */
         location?: pulumi.Input<string>;
-        /**
-         * Properties of the Private Endpoint Connection
-         */
-        properties?: pulumi.Input<inputs.machinelearningservices.RegistryPrivateEndpointConnectionPropertiesArgs>;
-    }
-
-    /**
-     * Properties of the Private Endpoint Connection
-     */
-    export interface RegistryPrivateEndpointConnectionPropertiesArgs {
-        /**
-         * The group ids
-         */
-        groupIds?: pulumi.Input<pulumi.Input<string>[]>;
         /**
          * The PE network resource that is linked to this PE connection.
          */
@@ -130076,7 +130082,7 @@ export namespace machinelearningservices {
          */
         limitSettings?: pulumi.Input<inputs.machinelearningservices.TableVerticalLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
@@ -130085,7 +130091,7 @@ export namespace machinelearningservices {
          */
         nCrossValidations?: pulumi.Input<inputs.machinelearningservices.AutoNCrossValidationsArgs | inputs.machinelearningservices.CustomNCrossValidationsArgs>;
         /**
-         * Primary metric for regression task.
+         * Primary metrics for Regression task.
          */
         primaryMetric?: pulumi.Input<string | enums.machinelearningservices.RegressionPrimaryMetrics>;
         /**
@@ -130309,22 +130315,18 @@ export namespace machinelearningservices {
          */
         category?: pulumi.Input<string | enums.machinelearningservices.ConnectionCategory>;
         credentials?: pulumi.Input<inputs.machinelearningservices.WorkspaceConnectionSharedAccessSignatureArgs>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -130407,10 +130409,25 @@ export namespace machinelearningservices {
         };
     }
 
+    export interface ScheduleBaseArgs {
+        /**
+         * A system assigned id for the schedule.
+         */
+        id?: pulumi.Input<string>;
+        /**
+         * The current deployment state of schedule.
+         */
+        provisioningStatus?: pulumi.Input<string | enums.machinelearningservices.ScheduleProvisioningState>;
+        /**
+         * Is the schedule enabled or disabled?
+         */
+        status?: pulumi.Input<string | enums.machinelearningservices.ScheduleStatus>;
+    }
+
     /**
      * Base definition of a schedule
      */
-    export interface ScheduleArgs {
+    export interface SchedulePropertiesArgs {
         /**
          * [Required] Specifies the action of the schedule
          */
@@ -130441,28 +130458,13 @@ export namespace machinelearningservices {
         trigger: pulumi.Input<inputs.machinelearningservices.CronTriggerArgs | inputs.machinelearningservices.RecurrenceTriggerArgs>;
     }
     /**
-     * scheduleArgsProvideDefaults sets the appropriate defaults for ScheduleArgs
+     * schedulePropertiesArgsProvideDefaults sets the appropriate defaults for SchedulePropertiesArgs
      */
-    export function scheduleArgsProvideDefaults(val: ScheduleArgs): ScheduleArgs {
+    export function schedulePropertiesArgsProvideDefaults(val: SchedulePropertiesArgs): SchedulePropertiesArgs {
         return {
             ...val,
             isEnabled: (val.isEnabled) ?? true,
         };
-    }
-
-    export interface ScheduleBaseArgs {
-        /**
-         * A system assigned id for the schedule.
-         */
-        id?: pulumi.Input<string>;
-        /**
-         * The current deployment state of schedule.
-         */
-        provisioningStatus?: pulumi.Input<string | enums.machinelearningservices.ScheduleProvisioningState>;
-        /**
-         * Is the schedule enabled or disabled?
-         */
-        status?: pulumi.Input<string | enums.machinelearningservices.ScheduleStatus>;
     }
 
     /**
@@ -130478,7 +130480,7 @@ export namespace machinelearningservices {
          */
         scriptData?: pulumi.Input<string>;
         /**
-         * The storage source of the script: workspace.
+         * The storage source of the script: inline, workspace.
          */
         scriptSource?: pulumi.Input<string>;
         /**
@@ -130527,7 +130529,7 @@ export namespace machinelearningservices {
         serverlessComputeNoPublicIP?: pulumi.Input<boolean>;
     }
 
-    export interface ServerlessEndpointArgs {
+    export interface ServerlessEndpointPropertiesArgs {
         /**
          * [Required] Specifies the authentication mode for the Serverless endpoint.
          */
@@ -130554,9 +130556,6 @@ export namespace machinelearningservices {
     }
 
     export interface ServiceManagedResourcesSettingsArgs {
-        /**
-         * The settings for the service managed cosmosdb account.
-         */
         cosmosDb?: pulumi.Input<inputs.machinelearningservices.CosmosDbSettingsArgs>;
     }
 
@@ -130571,22 +130570,18 @@ export namespace machinelearningservices {
          */
         category?: pulumi.Input<string | enums.machinelearningservices.ConnectionCategory>;
         credentials?: pulumi.Input<inputs.machinelearningservices.WorkspaceConnectionServicePrincipalArgs>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -130687,25 +130682,25 @@ export namespace machinelearningservices {
 
     export interface SharedPrivateLinkResourceArgs {
         /**
-         * The private link resource group id.
+         * group id of the private link
          */
         groupId?: pulumi.Input<string>;
         /**
-         * Unique name of the private link.
+         * Unique name of the private link
          */
         name?: pulumi.Input<string>;
         /**
-         * The resource id that private link links to.
+         * the resource id that private link links to
          */
         privateLinkResourceId?: pulumi.Input<string>;
         /**
-         * Request message.
+         * Request message
          */
         requestMessage?: pulumi.Input<string>;
         /**
-         * Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service.
+         * Connection status of the service consumer with the service provider\r\nPossible state transitions\r\nPending -> Approved (Service provider approves the connection request)\r\nPending -> Rejected (Service provider rejects the connection request)\r\nPending -> Disconnected (Service provider deletes the connection)\r\nApproved -> Rejected (Service provider rejects the approved connection)\r\nApproved -> Disconnected (Service provider deletes the connection)\r\nRejected -> Pending (Service consumer re-initiates the connection request that was rejected)\r\nRejected -> Disconnected (Service provider deletes the connection)
          */
-        status?: pulumi.Input<string | enums.machinelearningservices.PrivateEndpointServiceConnectionStatus>;
+        status?: pulumi.Input<string | enums.machinelearningservices.EndpointServiceConnectionStatus>;
     }
 
     /**
@@ -130971,7 +130966,7 @@ export namespace machinelearningservices {
          */
         stackMetaLearnerTrainPercentage?: pulumi.Input<number>;
         /**
-         * The meta-learner is a model trained on the output of the individual heterogeneous models.
+         * The meta-learner is a model trained on the output of the individual heterogeneous models.\r\nDefault meta-learners are LogisticRegression for classification tasks (or LogisticRegressionCV if cross-validation is enabled) and ElasticNet for regression/forecasting tasks (or ElasticNetCV if cross-validation is enabled).\r\nThis parameter can be one of the following strings: LogisticRegression, LogisticRegressionCV, LightGBMClassifier, ElasticNet, ElasticNetCV, LightGBMRegressor, or LinearRegression
          */
         stackMetaLearnerType?: pulumi.Input<string | enums.machinelearningservices.StackMetaLearnerType>;
     }
@@ -131457,11 +131452,11 @@ export namespace machinelearningservices {
          */
         limitSettings?: pulumi.Input<inputs.machinelearningservices.NlpVerticalLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
-         * Primary metric for Text-Classification task.
+         * Primary metrics for classification tasks.
          */
         primaryMetric?: pulumi.Input<string | enums.machinelearningservices.ClassificationPrimaryMetrics>;
         /**
@@ -131511,7 +131506,7 @@ export namespace machinelearningservices {
          */
         limitSettings?: pulumi.Input<inputs.machinelearningservices.NlpVerticalLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
@@ -131561,7 +131556,7 @@ export namespace machinelearningservices {
          */
         limitSettings?: pulumi.Input<inputs.machinelearningservices.NlpVerticalLimitSettingsArgs>;
         /**
-         * Log verbosity for the job.
+         * Enum for setting log verbosity.
          */
         logVerbosity?: pulumi.Input<string | enums.machinelearningservices.LogVerbosity>;
         /**
@@ -131596,9 +131591,6 @@ export namespace machinelearningservices {
         };
     }
 
-    /**
-     * Describes the tmpfs options for the container
-     */
     export interface TmpfsOptionsArgs {
         /**
          * Mention the Tmpfs size
@@ -131677,7 +131669,7 @@ export namespace machinelearningservices {
          */
         jobInputType: pulumi.Input<"triton_model">;
         /**
-         * Input Asset Delivery Mode.
+         * Enum to determine the input data delivery mode.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.InputDeliveryMode>;
         /**
@@ -131697,6 +131689,10 @@ export namespace machinelearningservices {
 
     export interface TritonModelJobOutputArgs {
         /**
+         * Output Asset Name.
+         */
+        assetName?: pulumi.Input<string>;
+        /**
          * Description for the output.
          */
         description?: pulumi.Input<string>;
@@ -131706,7 +131702,7 @@ export namespace machinelearningservices {
          */
         jobOutputType: pulumi.Input<"triton_model">;
         /**
-         * Output Asset Delivery Mode.
+         * Output data delivery mode enums.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.OutputDeliveryMode>;
         /**
@@ -131814,7 +131810,7 @@ export namespace machinelearningservices {
          */
         jobInputType: pulumi.Input<"uri_file">;
         /**
-         * Input Asset Delivery Mode.
+         * Enum to determine the input data delivery mode.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.InputDeliveryMode>;
         /**
@@ -131834,6 +131830,10 @@ export namespace machinelearningservices {
 
     export interface UriFileJobOutputArgs {
         /**
+         * Output Asset Name.
+         */
+        assetName?: pulumi.Input<string>;
+        /**
          * Description for the output.
          */
         description?: pulumi.Input<string>;
@@ -131843,7 +131843,7 @@ export namespace machinelearningservices {
          */
         jobOutputType: pulumi.Input<"uri_file">;
         /**
-         * Output Asset Delivery Mode.
+         * Output data delivery mode enums.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.OutputDeliveryMode>;
         /**
@@ -131917,7 +131917,7 @@ export namespace machinelearningservices {
          */
         jobInputType: pulumi.Input<"uri_folder">;
         /**
-         * Input Asset Delivery Mode.
+         * Enum to determine the input data delivery mode.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.InputDeliveryMode>;
         /**
@@ -131937,6 +131937,10 @@ export namespace machinelearningservices {
 
     export interface UriFolderJobOutputArgs {
         /**
+         * Output Asset Name.
+         */
+        assetName?: pulumi.Input<string>;
+        /**
          * Description for the output.
          */
         description?: pulumi.Input<string>;
@@ -131946,7 +131950,7 @@ export namespace machinelearningservices {
          */
         jobOutputType: pulumi.Input<"uri_folder">;
         /**
-         * Output Asset Delivery Mode.
+         * Output data delivery mode enums.
          */
         mode?: pulumi.Input<string | enums.machinelearningservices.OutputDeliveryMode>;
         /**
@@ -132004,22 +132008,18 @@ export namespace machinelearningservices {
          */
         category?: pulumi.Input<string | enums.machinelearningservices.ConnectionCategory>;
         credentials?: pulumi.Input<inputs.machinelearningservices.WorkspaceConnectionUsernamePasswordArgs>;
+        error?: pulumi.Input<string>;
         expiryTime?: pulumi.Input<string>;
         isSharedToAll?: pulumi.Input<boolean>;
         /**
          * Store user metadata for this connection
          */
         metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        peRequirement?: pulumi.Input<string | enums.machinelearningservices.ManagedPERequirement>;
+        peStatus?: pulumi.Input<string | enums.machinelearningservices.ManagedPEStatus>;
         sharedUserList?: pulumi.Input<pulumi.Input<string>[]>;
         target?: pulumi.Input<string>;
-        /**
-         * Value details of the workspace connection.
-         */
-        value?: pulumi.Input<string>;
-        /**
-         * format for the workspace connection value
-         */
-        valueFormat?: pulumi.Input<string | enums.machinelearningservices.ValueFormat>;
+        useWorkspaceManagedIdentity?: pulumi.Input<boolean>;
     }
 
     /**
@@ -132109,9 +132109,6 @@ export namespace machinelearningservices {
         username?: pulumi.Input<string>;
     }
 
-    /**
-     * Describes the volume configuration for the container
-     */
     export interface VolumeDefinitionArgs {
         /**
          * Bind Options of the mount
@@ -132156,9 +132153,6 @@ export namespace machinelearningservices {
         };
     }
 
-    /**
-     * Describes the volume options for the container
-     */
     export interface VolumeOptionsArgs {
         /**
          * Indicate whether volume is nocopy
@@ -132171,6 +132165,9 @@ export namespace machinelearningservices {
         secretAccessKey?: pulumi.Input<string>;
     }
 
+    /**
+     * Account key object for workspace connection credential.
+     */
     export interface WorkspaceConnectionAccountKeyArgs {
         key?: pulumi.Input<string>;
     }

@@ -12,25 +12,31 @@ namespace Pulumi.AzureNative.MachineLearningServices
     public static class GetInferenceEndpoint
     {
         /// <summary>
-        /// Uses Azure REST API version 2025-01-01-preview.
+        /// Get InferenceEndpoint.
         /// 
-        /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        /// Uses Azure REST API version 2025-10-01-preview.
+        /// 
+        /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
         /// </summary>
         public static Task<GetInferenceEndpointResult> InvokeAsync(GetInferenceEndpointArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetInferenceEndpointResult>("azure-native:machinelearningservices:getInferenceEndpoint", args ?? new GetInferenceEndpointArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Uses Azure REST API version 2025-01-01-preview.
+        /// Get InferenceEndpoint.
         /// 
-        /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        /// Uses Azure REST API version 2025-10-01-preview.
+        /// 
+        /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
         /// </summary>
         public static Output<GetInferenceEndpointResult> Invoke(GetInferenceEndpointInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetInferenceEndpointResult>("azure-native:machinelearningservices:getInferenceEndpoint", args ?? new GetInferenceEndpointInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Uses Azure REST API version 2025-01-01-preview.
+        /// Get InferenceEndpoint.
         /// 
-        /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        /// Uses Azure REST API version 2025-10-01-preview.
+        /// 
+        /// Other available API versions: 2023-08-01-preview, 2024-01-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
         /// </summary>
         public static Output<GetInferenceEndpointResult> Invoke(GetInferenceEndpointInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetInferenceEndpointResult>("azure-native:machinelearningservices:getInferenceEndpoint", args ?? new GetInferenceEndpointInvokeArgs(), options.WithDefaults());
@@ -40,13 +46,13 @@ namespace Pulumi.AzureNative.MachineLearningServices
     public sealed class GetInferenceEndpointArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// InferenceEndpoint name.
+        /// Inference Endpoint name.
         /// </summary>
         [Input("endpointName", required: true)]
         public string EndpointName { get; set; } = null!;
 
         /// <summary>
-        /// InferencePool name.
+        /// Pool name.
         /// </summary>
         [Input("poolName", required: true)]
         public string PoolName { get; set; } = null!;
@@ -72,13 +78,13 @@ namespace Pulumi.AzureNative.MachineLearningServices
     public sealed class GetInferenceEndpointInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// InferenceEndpoint name.
+        /// Inference Endpoint name.
         /// </summary>
         [Input("endpointName", required: true)]
         public Input<string> EndpointName { get; set; } = null!;
 
         /// <summary>
-        /// InferencePool name.
+        /// Pool name.
         /// </summary>
         [Input("poolName", required: true)]
         public Input<string> PoolName { get; set; } = null!;
@@ -118,10 +124,6 @@ namespace Pulumi.AzureNative.MachineLearningServices
         /// </summary>
         public readonly Outputs.ManagedServiceIdentityResponse? Identity;
         /// <summary>
-        /// [Required] Additional attributes of the entity.
-        /// </summary>
-        public readonly Outputs.InferenceEndpointResponse InferenceEndpointProperties;
-        /// <summary>
         /// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type.
         /// </summary>
         public readonly string? Kind;
@@ -133,6 +135,10 @@ namespace Pulumi.AzureNative.MachineLearningServices
         /// The name of the resource
         /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// [Required] Additional attributes of the entity.
+        /// </summary>
+        public readonly Outputs.InferenceEndpointPropertiesResponse Properties;
         /// <summary>
         /// Sku details required for ARM contract for Autoscaling.
         /// </summary>
@@ -158,13 +164,13 @@ namespace Pulumi.AzureNative.MachineLearningServices
 
             Outputs.ManagedServiceIdentityResponse? identity,
 
-            Outputs.InferenceEndpointResponse inferenceEndpointProperties,
-
             string? kind,
 
             string location,
 
             string name,
+
+            Outputs.InferenceEndpointPropertiesResponse properties,
 
             Outputs.SkuResponse? sku,
 
@@ -177,10 +183,10 @@ namespace Pulumi.AzureNative.MachineLearningServices
             AzureApiVersion = azureApiVersion;
             Id = id;
             Identity = identity;
-            InferenceEndpointProperties = inferenceEndpointProperties;
             Kind = kind;
             Location = location;
             Name = name;
+            Properties = properties;
             Sku = sku;
             SystemData = systemData;
             Tags = tags;

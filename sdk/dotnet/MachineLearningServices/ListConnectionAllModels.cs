@@ -12,25 +12,31 @@ namespace Pulumi.AzureNative.MachineLearningServices
     public static class ListConnectionAllModels
     {
         /// <summary>
-        /// Uses Azure REST API version 2025-01-01-preview.
+        /// Get models under the Azure ML workspace for all Azure OpenAI connections that the user can deploy.
         /// 
-        /// Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        /// Uses Azure REST API version 2025-10-01-preview.
+        /// 
+        /// Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
         /// </summary>
         public static Task<ListConnectionAllModelsResult> InvokeAsync(ListConnectionAllModelsArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<ListConnectionAllModelsResult>("azure-native:machinelearningservices:listConnectionAllModels", args ?? new ListConnectionAllModelsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Uses Azure REST API version 2025-01-01-preview.
+        /// Get models under the Azure ML workspace for all Azure OpenAI connections that the user can deploy.
         /// 
-        /// Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        /// Uses Azure REST API version 2025-10-01-preview.
+        /// 
+        /// Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
         /// </summary>
         public static Output<ListConnectionAllModelsResult> Invoke(ListConnectionAllModelsInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<ListConnectionAllModelsResult>("azure-native:machinelearningservices:listConnectionAllModels", args ?? new ListConnectionAllModelsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Uses Azure REST API version 2025-01-01-preview.
+        /// Get models under the Azure ML workspace for all Azure OpenAI connections that the user can deploy.
         /// 
-        /// Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        /// Uses Azure REST API version 2025-10-01-preview.
+        /// 
+        /// Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
         /// </summary>
         public static Output<ListConnectionAllModelsResult> Invoke(ListConnectionAllModelsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<ListConnectionAllModelsResult>("azure-native:machinelearningservices:listConnectionAllModels", args ?? new ListConnectionAllModelsInvokeArgs(), options.WithDefaults());
@@ -82,11 +88,11 @@ namespace Pulumi.AzureNative.MachineLearningServices
     public sealed class ListConnectionAllModelsResult
     {
         /// <summary>
-        /// The link to the next page constructed using the continuationToken.  If null, there are no additional pages.
+        /// The link to the next page of items
         /// </summary>
         public readonly string? NextLink;
         /// <summary>
-        /// List of models.
+        /// The EndpointModelProperties items on this page
         /// </summary>
         public readonly ImmutableArray<Outputs.EndpointModelPropertiesResponse> Value;
 

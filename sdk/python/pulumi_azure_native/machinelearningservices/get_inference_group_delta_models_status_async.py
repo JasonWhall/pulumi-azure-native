@@ -106,16 +106,16 @@ def get_inference_group_delta_models_status_async(delta_models: Optional[Sequenc
                                                   workspace_name: Optional[_builtins.str] = None,
                                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetInferenceGroupDeltaModelsStatusAsyncResult:
     """
-    Contract returning to user the delta models.
+    Retrieve status of delta models associated with the InferenceGroup and the target base model.
 
-    Uses Azure REST API version 2025-01-01-preview.
+    Uses Azure REST API version 2025-10-01-preview.
 
-    Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param Sequence[_builtins.str] delta_models: Gets or sets collection of delta models to retrieve status for.
-    :param _builtins.str group_name: InferenceGroup name.
-    :param _builtins.str pool_name: InferencePool name.
+    :param _builtins.str group_name: Inference Group name.
+    :param _builtins.str pool_name: Pool name.
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str target_base_model: Gets or sets target base model.
     :param _builtins.str workspace_name: Name of Azure Machine Learning workspace.
@@ -144,16 +144,16 @@ def get_inference_group_delta_models_status_async_output(delta_models: Optional[
                                                          workspace_name: Optional[pulumi.Input[_builtins.str]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceGroupDeltaModelsStatusAsyncResult]:
     """
-    Contract returning to user the delta models.
+    Retrieve status of delta models associated with the InferenceGroup and the target base model.
 
-    Uses Azure REST API version 2025-01-01-preview.
+    Uses Azure REST API version 2025-10-01-preview.
 
-    Other available API versions: 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2024-10-01-preview, 2025-01-01-preview, 2025-04-01-preview, 2025-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native machinelearningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
 
     :param Sequence[_builtins.str] delta_models: Gets or sets collection of delta models to retrieve status for.
-    :param _builtins.str group_name: InferenceGroup name.
-    :param _builtins.str pool_name: InferencePool name.
+    :param _builtins.str group_name: Inference Group name.
+    :param _builtins.str pool_name: Pool name.
     :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str target_base_model: Gets or sets target base model.
     :param _builtins.str workspace_name: Name of Azure Machine Learning workspace.
