@@ -1,5 +1,5 @@
 META: # not great to be in same namespace than the RPs
-  AzureSpecVersion: 55dd4f72d2b2769c1e02f2b952e597f806d40f9a
+  AzureSpecVersion: 2d535fbf06b5cdfc85ea1249491464b54e3a3bb9
 
 # Empty entries mean we've checked and these providers don't need curation.
 # Semantics are the same as if the entry was missing.

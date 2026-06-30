@@ -474,6 +474,11 @@ func (m *moduleGenerator) genEnumType(schema *spec.Schema, context *openapi.Refe
 				if name, ok := val["name"].(string); ok {
 					enumVal.Name = name
 				}
+				// Override the name for the values for this Enum since it contains unfortunately
+				// named values like `Input` and `Output` which collide especially for Go Codegen.
+				if strings.HasPrefix(string(m.module), "datafactory") && enumName == "ScriptActivityParameterDirection" {
+					enumVal.Name = fmt.Sprintf("Value%v", val["value"])
+				}
 				if description, ok := val["description"].(string); ok {
 					enumVal.Description = description
 				}
